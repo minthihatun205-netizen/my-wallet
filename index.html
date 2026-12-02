@@ -393,22 +393,19 @@
       flex-wrap: wrap;
     }
 
-    .budget-subnote {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .budget-alert {
-      display: none;
-      margin-top: 8px;
+    .budget-remaining {
       font-size: 12px;
       font-weight: 600;
-      color: var(--expense);
+      color: var(--income);
+      margin-top: 7px;
     }
 
-    .budget-alert.show {
-      display: block;
+    .budget-remaining.warn {
+      color: var(--warning);
+    }
+
+    .budget-remaining.over {
+      color: var(--expense);
     }
 
     .progress-track {
@@ -1020,8 +1017,7 @@
     <div class="progress-track">
       <div class="progress-fill" id="budget-bar"></div>
     </div>
-    <div class="budget-subnote" id="budget-subnote"></div>
-    <div class="budget-alert" id="budget-alert"></div>
+    <div class="budget-remaining" id="budget-remaining">သုံးနိုင်သေးသည်: 150,000 MMK</div>
   </div>
 
   <div class="card">
@@ -1181,7 +1177,7 @@
 
   function getMonthKeyFromDate(dateStr) {
     const iso = parseDateToISO(dateStr);
-    return iso.slice(0, 7); // "YYYY-MM"
+    return iso.slice(0, 7);
   }
 
   function formatMonthLabel(monthKey) {
@@ -1432,40 +1428,33 @@
     renderBudget(expense) {
       const rawPct = Math.round((expense / this.budgetLimit) * 100);
       const pct = Math.min(100, rawPct);
+      const remaining = this.budgetLimit - expense;
       const bar = document.getElementById('budget-bar');
-      const alertEl = document.getElementById('budget-alert');
-      const subnoteEl = document.getElementById('budget-subnote');
+      const remainingEl = document.getElementById('budget-remaining');
 
       const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
       document.getElementById('budget-text').textContent =
         `${scopePrefix}: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(this.budgetLimit)}`;
       document.getElementById('budget-percent').textContent = `${rawPct}%`;
 
-      const notes = [];
-      if (this.budgetMeta && this.budgetMeta.mode === 'split') {
-        notes.push(`မုန့်ဖိုး ${Transaction.formatMMK(this.budgetMeta.allowance)} ÷ ${this.budgetMeta.months} လစာ`);
-      }
-      if (this.currentMonth === 'all') {
-        notes.push('မှတ်တမ်းအားလုံး၏ ထွက်ငွေနှင့် နှိုင်းယှဉ်ထားသည်');
-      }
-      subnoteEl.textContent = notes.join(' • ');
-
       bar.style.width = `${pct}%`;
       bar.classList.remove('warn', 'over');
-      alertEl.classList.remove('show');
-      alertEl.textContent = '';
+      remainingEl.classList.remove('warn', 'over');
 
-      if (expense > this.budgetLimit) {
-        const overAmt = expense - this.budgetLimit;
+      if (remaining < 0) {
         bar.classList.add('over');
-        alertEl.textContent = `⚠️ သတ်မှတ်ထားသော Limit ထက် ${Transaction.formatMMK(overAmt)} ကျော်လွန်နေပါသည်။`;
-        alertEl.classList.add('show');
-      } else if (rawPct === 100) {
+        remainingEl.classList.add('over');
+        remainingEl.textContent = `Limit ထက် ကျော်လွန်: ${Transaction.formatMMK(remaining)}`;
+      } else if (remaining === 0) {
         bar.classList.add('over');
-        alertEl.textContent = '⚠️ သတ်မှတ်ထားသော Budget Limit အပြည့်သုံးပြီးပါပြီ။';
-        alertEl.classList.add('show');
+        remainingEl.classList.add('over');
+        remainingEl.textContent = 'သုံးနိုင်သေးသည်: 0 MMK (Limit ပြည့်သွားပါပြီ)';
       } else if (rawPct >= 75) {
         bar.classList.add('warn');
+        remainingEl.classList.add('warn');
+        remainingEl.textContent = `သုံးနိုင်သေးသည်: ${Transaction.formatMMK(remaining)}`;
+      } else {
+        remainingEl.textContent = `သုံးနိုင်သေးသည်: ${Transaction.formatMMK(remaining)}`;
       }
     }
 
