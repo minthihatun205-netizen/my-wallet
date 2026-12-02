@@ -1,7 +1,9 @@
 {
   "name": "My Wallet",
   "short_name": "My Wallet",
+  "description": "Personal income, expense, budget limit, and monthly tracker PWA.",
   "start_url": "/my-wallet/",
+  "scope": "/my-wallet/",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#1e1b4b",
@@ -9,13 +11,13 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
       "purpose": "any"
     }
   ]
