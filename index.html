@@ -386,10 +386,12 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      line-height: 1.65;
       flex-wrap: wrap;
     }
 
@@ -397,7 +399,8 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--income);
-      margin-top: 7px;
+      margin-top: 10px;
+      line-height: 1.65;
     }
 
     .budget-remaining.warn {
@@ -405,6 +408,24 @@
     }
 
     .budget-remaining.over {
+      color: var(--expense);
+    }
+
+    .reserve-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      line-height: 1.75;
+    }
+
+    .reserve-status.safe {
+      color: var(--income);
+    }
+
+    .reserve-status.dipped {
       color: var(--expense);
     }
 
@@ -997,7 +1018,7 @@
       </div>
 
       <div class="budget-panel active" id="budget-panel-direct">
-        <input type="number" id="budget-input" min="1" placeholder="လစဉ်သုံးချင်သည့် ပမာဏ (MMK)" />
+        <input type="number" id="budget-input" min="1" placeholder="စုစုပေါင်း Budget Limit (MMK)" />
       </div>
 
       <div class="budget-panel" id="budget-panel-split">
@@ -1006,6 +1027,11 @@
           <input type="number" id="allowance-months-input" min="1" step="1" placeholder="လအရေအတွက်" />
         </div>
         <div class="split-preview" id="split-preview">တစ်လစာ Budget Limit: 0 MMK</div>
+      </div>
+
+      <div>
+        <label class="field-label" for="reserve-input">Limit ထဲမှ အမြတ် / အပို ချန်ထားလိုသော ပမာဏ (MMK)</label>
+        <input type="number" id="reserve-input" min="0" placeholder="Limit ထဲက နုတ်ပြီး စုထားမည့်ငွေ (ဥပမာ - 10000)" />
       </div>
 
       <div class="budget-editor-actions">
@@ -1022,6 +1048,7 @@
       <div class="progress-fill" id="budget-bar"></div>
     </div>
     <div class="budget-remaining" id="budget-remaining">သုံးနိုင်သေးသည်: 150,000 MMK</div>
+    <div class="reserve-status" id="reserve-status" style="display: none;"></div>
   </div>
 
   <div class="card">
@@ -1141,6 +1168,13 @@
 
 <script>
   const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const PROFIT_RECOVERY_MULTIPLIER = 1.3;
+
+  function roundToNiceMMK(amount) {
+    if (amount <= 0) return 0;
+    if (amount < 1000) return Math.round(amount / 100) * 100;
+    return Math.round(amount / 1000) * 1000;
+  }
 
   function escapeHTML(str) {
     return String(str)
@@ -1244,10 +1278,12 @@
       this.storageKey = 'student_wallet_pro_v1';
       this.budgetKey = 'student_wallet_budget_v1';
       this.budgetMetaKey = 'student_wallet_budget_meta_v1';
+      this.reserveKey = 'student_wallet_reserve_v1';
 
       this.transactions = this.load();
       this.budgetLimit = Number(localStorage.getItem(this.budgetKey)) || 150000;
       this.budgetMeta = JSON.parse(localStorage.getItem(this.budgetMetaKey) || 'null');
+      this.reserveTarget = Math.max(0, Math.round(Number(localStorage.getItem(this.reserveKey)) || 0));
       this.currentFilter = 'all';
       this.currentMonth = 'all';
       this.searchQuery = '';
@@ -1308,12 +1344,16 @@
       this.render();
     }
 
-    setBudget(newLimit, meta = null) {
+    setBudget(newLimit, meta = null, newReserve = 0) {
       const num = Number(newLimit);
       if (!num || isNaN(num) || num <= 0) return false;
-      this.budgetLimit = Math.round(num);
+      const cleanLimit = Math.round(num);
+      const cleanReserve = Math.min(cleanLimit, Math.max(0, Math.round(Number(newReserve) || 0)));
+      this.budgetLimit = cleanLimit;
+      this.reserveTarget = cleanReserve;
       this.budgetMeta = meta;
       localStorage.setItem(this.budgetKey, String(this.budgetLimit));
+      localStorage.setItem(this.reserveKey, String(this.reserveTarget));
       if (meta) {
         localStorage.setItem(this.budgetMetaKey, JSON.stringify(meta));
       } else {
@@ -1330,6 +1370,99 @@
         set.add(getMonthKeyFromDate(t.date));
       }
       return Array.from(set).sort().reverse();
+    }
+
+    getPreviousMonthKey(monthKey) {
+      const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
+      if (!match) return null;
+      let year = Number(match[1]);
+      let month = Number(match[2]) - 1;
+      if (month === 0) {
+        month = 12;
+        year -= 1;
+      }
+      return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    getMonthExpense(monthKey) {
+      let exp = 0;
+      for (const t of this.transactions) {
+        if (t instanceof Expense && getMonthKeyFromDate(t.date) === monthKey) {
+          exp += t.amount;
+        }
+      }
+      return exp;
+    }
+
+    getEffectiveMonthlyPlan(targetMonthKey) {
+      const grossLimit = Math.max(1, this.budgetLimit);
+      const baseReserve = Math.min(grossLimit, Math.max(0, Math.round(this.reserveTarget || 0)));
+      const baseSpendLimit = Math.max(0, grossLimit - baseReserve);
+
+      if (!targetMonthKey || targetMonthKey === 'all') {
+        return {
+          grossLimit,
+          effectiveSpendLimit: baseSpendLimit,
+          effectiveReserve: baseReserve,
+          carriedOverDebt: 0,
+          isBoostedProfit: false,
+          prevMonthKey: null
+        };
+      }
+
+      const prevMonthKey = this.getPreviousMonthKey(targetMonthKey);
+      const availableMonths = this.getAvailableMonths();
+
+      if (!prevMonthKey || !availableMonths.includes(prevMonthKey)) {
+        return {
+          grossLimit,
+          effectiveSpendLimit: baseSpendLimit,
+          effectiveReserve: baseReserve,
+          carriedOverDebt: 0,
+          isBoostedProfit: false,
+          prevMonthKey: null
+        };
+      }
+
+      const prevExpense = this.getMonthExpense(prevMonthKey);
+      const boostedReserve = Math.min(
+        grossLimit,
+        roundToNiceMMK(baseReserve * PROFIT_RECOVERY_MULTIPLIER)
+      );
+
+      if (prevExpense > grossLimit) {
+        const carriedOverDebt = prevExpense - grossLimit;
+        const effectiveSpendLimit = Math.max(0, baseSpendLimit - carriedOverDebt);
+
+        return {
+          grossLimit,
+          effectiveSpendLimit,
+          effectiveReserve: boostedReserve,
+          carriedOverDebt,
+          isBoostedProfit: boostedReserve > baseReserve,
+          prevMonthKey
+        };
+      }
+
+      if (prevExpense > baseSpendLimit && baseReserve > 0) {
+        return {
+          grossLimit,
+          effectiveSpendLimit: baseSpendLimit,
+          effectiveReserve: boostedReserve,
+          carriedOverDebt: 0,
+          isBoostedProfit: boostedReserve > baseReserve,
+          prevMonthKey
+        };
+      }
+
+      return {
+        grossLimit,
+        effectiveSpendLimit: baseSpendLimit,
+        effectiveReserve: baseReserve,
+        carriedOverDebt: 0,
+        isBoostedProfit: false,
+        prevMonthKey: null
+      };
     }
 
     getScopedTransactions() {
@@ -1370,6 +1503,7 @@
       const dataStr = JSON.stringify({
         exportedAt: new Date().toISOString(),
         budgetLimit: this.budgetLimit,
+        reserveTarget: this.reserveTarget,
         budgetMeta: this.budgetMeta,
         transactions: this.transactions.map(t => ({
           title: t.title,
@@ -1406,6 +1540,13 @@
             this.budgetLimit = Number(parsed.budgetLimit);
             localStorage.setItem(this.budgetKey, String(this.budgetLimit));
           }
+          if (parsed.reserveTarget !== undefined) {
+            this.reserveTarget = Math.min(this.budgetLimit, Math.max(0, Math.round(Number(parsed.reserveTarget) || 0)));
+            localStorage.setItem(this.reserveKey, String(this.reserveTarget));
+          } else {
+            this.reserveTarget = 0;
+            localStorage.removeItem(this.reserveKey);
+          }
           if (parsed.budgetMeta) {
             this.budgetMeta = parsed.budgetMeta;
             localStorage.setItem(this.budgetMetaKey, JSON.stringify(parsed.budgetMeta));
@@ -1440,35 +1581,85 @@
     }
 
     renderBudget(expense) {
-      const rawPct = Math.round((expense / this.budgetLimit) * 100);
+      const activeMonthKey = this.currentMonth === 'all'
+        ? new Date().toISOString().slice(0, 7)
+        : this.currentMonth;
+
+      const plan = this.getEffectiveMonthlyPlan(activeMonthKey);
+      const grossLimit = plan.grossLimit;
+      const baseSpendLimit = plan.effectiveSpendLimit;
+      const reservePool = plan.effectiveReserve;
+      const totalAllowed = baseSpendLimit + reservePool;
+
+      const denominator = Math.max(1, totalAllowed);
+      const rawPct = Math.round((expense / denominator) * 100);
       const pct = Math.min(100, rawPct);
-      const remaining = this.budgetLimit - expense;
+
       const bar = document.getElementById('budget-bar');
       const remainingEl = document.getElementById('budget-remaining');
+      const reserveStatusEl = document.getElementById('reserve-status');
 
       const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
-      document.getElementById('budget-text').textContent =
-        `${scopePrefix}: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(this.budgetLimit)}`;
+      const profitTag = plan.isBoostedProfit ? ' (+30% တိုးရှာရန်)' : '';
+      const limitLabel = reservePool > 0
+        ? `သုံးရန်: ${Transaction.formatMMK(baseSpendLimit)} (Limit ${Transaction.formatMMK(grossLimit)})`
+        : `Limit: ${Transaction.formatMMK(baseSpendLimit)}`;
+
+      document.getElementById('budget-text').textContent = `${scopePrefix}: ${Transaction.formatMMK(expense)} / ${limitLabel}`;
       document.getElementById('budget-percent').textContent = `${rawPct}%`;
 
       bar.style.width = `${pct}%`;
       bar.classList.remove('warn', 'over');
       remainingEl.classList.remove('warn', 'over');
+      reserveStatusEl.classList.remove('safe', 'dipped');
 
-      if (remaining < 0) {
-        bar.classList.add('over');
-        remainingEl.classList.add('over');
-        remainingEl.textContent = `Limit ထက် ကျော်လွန်: ${Transaction.formatMMK(remaining)}`;
-      } else if (remaining === 0) {
-        bar.classList.add('over');
-        remainingEl.classList.add('over');
-        remainingEl.textContent = 'သုံးနိုင်သေးသည်: 0 MMK (Limit ပြည့်သွားပါပြီ)';
-      } else if (rawPct >= 75) {
+      let autoAdjustNote = '';
+      if (plan.carriedOverDebt > 0) {
+        autoAdjustNote = `🔄 ${formatMonthLabel(plan.prevMonthKey)} မှ စိုက်ငွေ ${Transaction.formatMMK(plan.carriedOverDebt)} ကို သုံးရန်ငွေထဲမှ Auto နုတ်ယူထားပြီး စုငွေကို ${Transaction.formatMMK(reservePool)} သို့ တိုးညှိထားပါသည်\n\n`;
+      } else if (plan.isBoostedProfit) {
+        autoAdjustNote = `📈 ${formatMonthLabel(plan.prevMonthKey)} အတွက် စုငွေပြန်ဖြည့်ရန် ${Transaction.formatMMK(reservePool)} (+30%) တိုးထားပါသည်\n\n`;
+      }
+
+      if (expense <= baseSpendLimit) {
+        const leftBase = baseSpendLimit - expense;
+        if (rawPct >= 75) {
+          bar.classList.add('warn');
+          remainingEl.classList.add('warn');
+        }
+        remainingEl.textContent = `သုံးနိုင်သေးသည့် ငွေပမာဏ: ${Transaction.formatMMK(leftBase)}`;
+
+        if (reservePool > 0 || autoAdjustNote) {
+          reserveStatusEl.style.display = 'block';
+          reserveStatusEl.style.whiteSpace = 'pre-line';
+          reserveStatusEl.classList.add('safe');
+          reserveStatusEl.textContent = `${autoAdjustNote}💎 ချန်ထားသော စုငွေ ${Transaction.formatMMK(reservePool)} အပြည့်ကျန်နေသေးသည်။`;
+        } else {
+          reserveStatusEl.style.display = 'none';
+        }
+      } else if (expense <= totalAllowed) {
+        const usedFromReserve = expense - baseSpendLimit;
+        const leftReserve = reservePool - usedFromReserve;
+
         bar.classList.add('warn');
         remainingEl.classList.add('warn');
-        remainingEl.textContent = `သုံးနိုင်သေးသည်: ${Transaction.formatMMK(remaining)}`;
+        remainingEl.textContent = `သုံးနိုင်သေးသည့် ငွေပမာဏ: 0 MMK (ကျန်ရှိသောစုဆောင်းငွေ: ${Transaction.formatMMK(leftReserve)})`;
+
+        reserveStatusEl.style.display = 'block';
+        reserveStatusEl.style.whiteSpace = 'pre-line';
+        reserveStatusEl.classList.add('dipped');
+        reserveStatusEl.textContent = `${autoAdjustNote}⚡ စုဆောင်းထားသောငွေထဲမှ ${Transaction.formatMMK(usedFromReserve)} သုံးလိုက်ပါသည်။`;
       } else {
-        remainingEl.textContent = `သုံးနိုင်သေးသည်: ${Transaction.formatMMK(remaining)}`;
+
+        const fromNextMonth = expense - totalAllowed;
+
+        bar.classList.add('over');
+        remainingEl.classList.add('over');
+        remainingEl.textContent = `သုံးနိုင်သေးသည့် ငွေပမာဏ: 0 MMK (စုငွေကုန်သွားပါပြီ။)`;
+
+        reserveStatusEl.style.display = 'block';
+        reserveStatusEl.style.whiteSpace = 'pre-line';
+        reserveStatusEl.classList.add('dipped');
+        reserveStatusEl.textContent = `${autoAdjustNote}⚠️ စုငွေကုန်သွားပါသဖြင့် နောက်လထဲမှ ${Transaction.formatMMK(fromNextMonth)} စိုက်သုံးနေပါပြီ။\n(နောက်လတွင် Auto ပြန်နုတ်ပါမည်။)`;
       }
     }
 
@@ -1555,6 +1746,7 @@
   const budgetInput = document.getElementById('budget-input');
   const allowanceTotalInput = document.getElementById('allowance-total-input');
   const allowanceMonthsInput = document.getElementById('allowance-months-input');
+  const reserveInput = document.getElementById('reserve-input');
   const splitPreview = document.getElementById('split-preview');
   let budgetMode = 'direct';
 
@@ -1597,6 +1789,7 @@
     } else {
       budgetEditor.classList.add('active');
       budgetInput.value = walletApp.budgetLimit;
+      reserveInput.value = walletApp.reserveTarget || '';
       if (walletApp.budgetMeta && walletApp.budgetMeta.mode === 'split') {
         setBudgetMode('split');
         allowanceTotalInput.value = walletApp.budgetMeta.allowance;
@@ -1611,6 +1804,7 @@
   });
 
   function saveBudgetFromInput() {
+    const reserveVal = Number(reserveInput.value) || 0;
     if (budgetMode === 'split') {
       const allowance = Number(allowanceTotalInput.value);
       const months = Number(allowanceMonthsInput.value);
@@ -1623,11 +1817,11 @@
         return;
       }
       const monthlyLimit = Math.round(allowance / months);
-      if (walletApp.setBudget(monthlyLimit, { mode: 'split', allowance, months })) {
+      if (walletApp.setBudget(monthlyLimit, { mode: 'split', allowance, months }, reserveVal)) {
         closeBudgetEditor();
       }
     } else {
-      if (walletApp.setBudget(budgetInput.value, null)) {
+      if (walletApp.setBudget(budgetInput.value, null, reserveVal)) {
         closeBudgetEditor();
       } else {
         budgetInput.focus();
@@ -1638,7 +1832,7 @@
   document.getElementById('budget-save-btn').addEventListener('click', saveBudgetFromInput);
   document.getElementById('budget-cancel-btn').addEventListener('click', closeBudgetEditor);
 
-  [budgetInput, allowanceTotalInput, allowanceMonthsInput].forEach(el => {
+  [budgetInput, allowanceTotalInput, allowanceMonthsInput, reserveInput].forEach(el => {
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -1672,7 +1866,6 @@
     if (e.target === backupModal) closeBackupModal();
   });
 
-  // Clear All Confirm Modal
   const confirmModal = document.getElementById('confirm-modal');
 
   function openConfirmModal() {
@@ -1700,7 +1893,6 @@
     if (e.target === confirmModal) closeConfirmModal();
   });
 
-  // Edit Transaction Modal
   const editModal = document.getElementById('edit-modal');
   let editingTxId = null;
   let editingTxType = 'expense';
