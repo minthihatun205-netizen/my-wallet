@@ -763,6 +763,11 @@
       margin: 0 auto 14px;
     }
 
+    .modal-icon.info {
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--primary);
+    }
+
     .modal-title {
       font-size: 17px;
       font-weight: 700;
@@ -897,7 +902,6 @@
       text-decoration: underline;
     }
 
-    /* Mobile Screen Adjustments */
     @media (max-width: 480px) {
       body {
         padding: 16px 12px 48px;
@@ -989,7 +993,7 @@
     <div class="budget-editor" id="budget-editor">
       <div class="budget-mode-tabs">
         <button type="button" class="budget-mode-btn active" data-budget-mode="direct">တိုက်ရိုက်သတ်မှတ်ရန်</button>
-        <button type="button" class="budget-mode-btn" data-budget-mode="split">မုန့်ဖိုး ÷ လအရေအတွက်</button>
+        <button type="button" class="budget-mode-btn" data-budget-mode="split">လခွဲတွက်ရန်</button>
       </div>
 
       <div class="budget-panel active" id="budget-panel-direct">
@@ -999,7 +1003,7 @@
       <div class="budget-panel" id="budget-panel-split">
         <div class="split-grid">
           <input type="number" id="allowance-total-input" min="1" placeholder="ရရှိသည့် မုန့်ဖိုး (MMK)" />
-          <input type="number" id="allowance-months-input" min="1" step="1" placeholder="ဘယ်နှလစာ (ဥပမာ - 3)" />
+          <input type="number" id="allowance-months-input" min="1" step="1" placeholder="လအရေအတွက်" />
         </div>
         <div class="split-preview" id="split-preview">တစ်လစာ Budget Limit: 0 MMK</div>
       </div>
@@ -1079,7 +1083,18 @@
   </footer>
 </div>
 
-<!-- Clear All Confirm Modal -->
+<div class="modal-backdrop" id="backup-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-icon info">⬇</div>
+    <div class="modal-title">Backup ဖိုင် သိမ်းမှာလား?</div>
+    <div class="modal-desc">လက်ရှိ မှတ်တမ်းများနှင့် Budget Limit ကို JSON ဖိုင်အဖြစ် ဖုန်းထဲ သိမ်းဆည်းပါမည်။</div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn secondary" id="backup-cancel-btn">မလုပ်တော့ပါ</button>
+      <button type="button" class="modal-btn primary" id="backup-confirm-btn">သိမ်းမည်</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="confirm-modal" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="modal-icon">🗑</div>
@@ -1092,7 +1107,6 @@
   </div>
 </div>
 
-<!-- Edit Transaction Modal -->
 <div class="modal-backdrop" id="edit-modal" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="modal-title" style="margin-bottom: 14px;">မှတ်တမ်း ပြင်ဆင်ရန်</div>
@@ -1537,7 +1551,6 @@
     weekday: 'short', day: '2-digit', month: 'short'
   });
 
-  // Budget Editor (Direct & Allowance Split Modes)
   const budgetEditor = document.getElementById('budget-editor');
   const budgetInput = document.getElementById('budget-input');
   const allowanceTotalInput = document.getElementById('allowance-total-input');
@@ -1636,6 +1649,29 @@
     });
   });
 
+  const backupModal = document.getElementById('backup-modal');
+
+  function openBackupModal() {
+    backupModal.classList.add('open');
+    backupModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeBackupModal() {
+    backupModal.classList.remove('open');
+    backupModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('export-btn').addEventListener('click', openBackupModal);
+  document.getElementById('backup-cancel-btn').addEventListener('click', closeBackupModal);
+  document.getElementById('backup-confirm-btn').addEventListener('click', () => {
+    walletApp.exportJSON();
+    closeBackupModal();
+  });
+
+  backupModal.addEventListener('click', (e) => {
+    if (e.target === backupModal) closeBackupModal();
+  });
+
   // Clear All Confirm Modal
   const confirmModal = document.getElementById('confirm-modal');
 
@@ -1720,12 +1756,12 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (backupModal.classList.contains('open')) closeBackupModal();
       if (confirmModal.classList.contains('open')) closeConfirmModal();
       if (editModal.classList.contains('open')) closeEditModal();
     }
   });
 
-  // Add Transaction Form
   document.querySelectorAll('.type-btn:not(.edit-type-btn)').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.type-btn:not(.edit-type-btn)').forEach(b => b.classList.remove('active'));
@@ -1765,7 +1801,6 @@
     titleInput.focus();
   });
 
-  document.getElementById('export-btn').addEventListener('click', () => walletApp.exportJSON());
   document.getElementById('import-trigger').addEventListener('click', () => {
     document.getElementById('import-file').click();
   });
