@@ -81,6 +81,13 @@
       gap: 10px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .brand-logo {
       width: 36px;
       height: 36px;
@@ -145,10 +152,27 @@
       margin-bottom: 18px;
     }
 
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .hero-label {
       font-size: 13px;
       color: #c7d2fe;
       font-weight: 500;
+    }
+
+    .hero-scope-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e0e7ff;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .hero-balance {
@@ -244,11 +268,11 @@
 
     .budget-editor {
       display: none;
-      gap: 8px;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
       margin: 10px 0 12px;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 12px;
+      border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
@@ -257,11 +281,69 @@
       display: flex;
     }
 
+    .budget-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .budget-mode-btn {
+      padding: 7px 10px;
+      min-height: 34px;
+      border: none;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .budget-mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .budget-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .budget-panel.active {
+      display: flex;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+
+    .split-preview {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface);
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px dashed var(--border);
+    }
+
+    .budget-editor-actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .budget-editor input {
       padding: 9px 12px;
       font-size: 14px;
-      flex: 1;
-      min-width: 0;
+      min-height: 40px;
     }
 
     .btn-save {
@@ -275,6 +357,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      flex: 1;
     }
 
     .btn-save:hover {
@@ -292,6 +375,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      flex: 1;
     }
 
     .btn-cancel:hover {
@@ -307,6 +391,24 @@
       color: var(--text-muted);
       margin-bottom: 8px;
       flex-wrap: wrap;
+    }
+
+    .budget-subnote {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .budget-alert {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--expense);
+    }
+
+    .budget-alert.show {
+      display: block;
     }
 
     .progress-track {
@@ -363,9 +465,9 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
+    .form-fields {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -400,7 +502,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .submit-btn:hover {
@@ -420,6 +522,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .filter-tabs {
@@ -444,6 +553,16 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+    }
+
+    .month-select {
+      width: auto;
+      min-width: 124px;
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
     }
 
     .tx-list {
@@ -481,9 +600,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
+      font-weight: 700;
       background: var(--surface-2);
       flex-shrink: 0;
+    }
+
+    .cat-icon.income {
+      background: var(--income-bg);
+      color: var(--income);
+    }
+
+    .cat-icon.expense {
+      background: var(--expense-bg);
+      color: var(--expense);
     }
 
     .tx-text {
@@ -506,7 +636,7 @@
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -514,19 +644,20 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+      margin-right: 4px;
     }
 
     .tx-amount.income { color: var(--income); }
     .tx-amount.expense { color: var(--expense); }
 
-    .del-btn {
+    .action-icon-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 15px;
-      min-width: 34px;
-      min-height: 34px;
+      font-size: 14px;
+      min-width: 32px;
+      min-height: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -534,7 +665,12 @@
       transition: all 0.2s;
     }
 
-    .del-btn:hover {
+    .action-icon-btn.edit:hover {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .action-icon-btn.del:hover {
       color: var(--expense);
       background: var(--expense-bg);
     }
@@ -605,8 +741,8 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 380px;
-      padding: 24px;
+      max-width: 390px;
+      padding: 22px;
       box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35);
       transform: scale(0.94);
       transition: transform 0.2s ease;
@@ -639,7 +775,23 @@
     .modal-desc {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .edit-form-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
     }
 
     .modal-actions {
@@ -666,6 +818,16 @@
 
     .modal-btn.secondary:hover {
       opacity: 0.85;
+    }
+
+    .modal-btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .modal-btn.primary:hover {
+      background: var(--primary-hover);
     }
 
     .modal-btn.danger {
@@ -744,6 +906,14 @@
         padding: 16px 12px 48px;
       }
 
+      .header {
+        flex-wrap: wrap;
+      }
+
+      .header-actions {
+        margin-left: auto;
+      }
+
       .hero-card {
         padding: 18px;
         border-radius: 18px;
@@ -754,21 +924,8 @@
         border-radius: 16px;
       }
 
-      .form-row {
+      .split-grid {
         grid-template-columns: 1fr;
-      }
-
-      .budget-editor.active {
-        flex-wrap: wrap;
-      }
-
-      .budget-editor input {
-        flex: 1 1 100%;
-      }
-
-      .budget-editor .btn-save,
-      .budget-editor .btn-cancel {
-        flex: 1;
       }
 
       .history-header {
@@ -802,12 +959,17 @@
       <h1>My Wallet</h1>
       <span class="date-pill" id="today-date"></span>
     </div>
-    <button type="button" class="icon-btn" id="theme-toggle" title="Theme ပြောင်းရန်">🌙 Dark</button>
-    <button id="installBtn" type="button" class="icon-btn" style="display: none;">📲 Install</button>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" title="Theme ပြောင်းရန်">🌙 Dark</button>
+      <button id="installBtn" type="button" class="icon-btn" style="display: none;">📲 Install</button>
+    </div>
   </div>
 
   <div class="hero-card">
-    <div class="hero-label">လက်ရှိလက်ကျန်ငွေ (Available Balance)</div>
+    <div class="hero-top">
+      <div class="hero-label">လက်ရှိလက်ကျန်ငွေ (Available Balance)</div>
+      <span class="hero-scope-badge" id="hero-scope-badge">စုစုပေါင်း (All Time)</span>
+    </div>
     <div class="hero-balance" id="balance-display">0 MMK</div>
     <div class="stats-grid">
       <div class="stat-box">
@@ -828,9 +990,27 @@
     </div>
 
     <div class="budget-editor" id="budget-editor">
-      <input type="number" id="budget-input" min="1" placeholder="ကန့်သတ်ချက် (MMK)" />
-      <button type="button" class="btn-save" id="budget-save-btn">သိမ်းမည်</button>
-      <button type="button" class="btn-cancel" id="budget-cancel-btn">မလုပ်တော့ပါ</button>
+      <div class="budget-mode-tabs">
+        <button type="button" class="budget-mode-btn active" data-budget-mode="direct">တိုက်ရိုက်သတ်မှတ်ရန်</button>
+        <button type="button" class="budget-mode-btn" data-budget-mode="split">မုန့်ဖိုး ÷ လအရေအတွက်</button>
+      </div>
+
+      <div class="budget-panel active" id="budget-panel-direct">
+        <input type="number" id="budget-input" min="1" placeholder="လစဉ်သုံးချင်သည့် ပမာဏ (MMK)" />
+      </div>
+
+      <div class="budget-panel" id="budget-panel-split">
+        <div class="split-grid">
+          <input type="number" id="allowance-total-input" min="1" placeholder="ရရှိသည့် မုန့်ဖိုး (MMK)" />
+          <input type="number" id="allowance-months-input" min="1" step="1" placeholder="ဘယ်နှလစာ (ဥပမာ - 3)" />
+        </div>
+        <div class="split-preview" id="split-preview">တစ်လစာ Budget Limit: 0 MMK</div>
+      </div>
+
+      <div class="budget-editor-actions">
+        <button type="button" class="btn-save" id="budget-save-btn">သိမ်းမည်</button>
+        <button type="button" class="btn-cancel" id="budget-cancel-btn">မလုပ်တော့ပါ</button>
+      </div>
     </div>
 
     <div class="budget-meta">
@@ -840,6 +1020,8 @@
     <div class="progress-track">
       <div class="progress-fill" id="budget-bar"></div>
     </div>
+    <div class="budget-subnote" id="budget-subnote"></div>
+    <div class="budget-alert" id="budget-alert"></div>
   </div>
 
   <div class="card">
@@ -851,17 +1033,8 @@
     </div>
 
     <form id="tx-form">
-      <div class="form-row">
-        <input type="text" id="tx-title" placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ)" required />
-        <select id="tx-category">
-          <option value="food">🍜 စားသောက်စရိတ်</option>
-          <option value="transport">🚌 ခရီးစရိတ်</option>
-          <option value="study">📚 ကျောင်းသုံး</option>
-          <option value="allowance">💵 မုန့်ဖိုး/ဝင်ငွေ</option>
-          <option value="other">📦 အခြားအသုံးစရိတ်</option>
-        </select>
-      </div>
-      <div style="margin-bottom: 12px;">
+      <div class="form-fields">
+        <input type="text" id="tx-title" placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး)" required />
         <input type="number" id="tx-amount" placeholder="ငွေပမာဏ (MMK)" min="1" required />
       </div>
       <button type="submit" class="submit-btn">မှတ်တမ်းတင်မည်</button>
@@ -871,10 +1044,15 @@
   <div class="toolbar">
     <div class="history-header">
       <div class="card-title" style="margin: 0;">အသုံးစရိတ်မှတ်တမ်း</div>
-      <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">အားလုံး</button>
-        <button class="filter-btn" data-filter="income">ဝင်ငွေ</button>
-        <button class="filter-btn" data-filter="expense">ထွက်ငွေ</button>
+      <div class="filter-controls">
+        <select id="month-select" class="month-select" title="လအလိုက် စစ်ထုတ်ရန်">
+          <option value="all">လအားလုံး</option>
+        </select>
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">အားလုံး</button>
+          <button type="button" class="filter-btn" data-filter="income">ဝင်ငွေ</button>
+          <button type="button" class="filter-btn" data-filter="expense">ထွက်ငွေ</button>
+        </div>
       </div>
     </div>
     <input type="search" id="search-input" placeholder="🔍 မှတ်တမ်းထဲမှ ရှာဖွေရန်..." />
@@ -905,6 +1083,7 @@
   </footer>
 </div>
 
+<!-- Clear All Confirm Modal -->
 <div class="modal-backdrop" id="confirm-modal" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="modal-icon">🗑</div>
@@ -917,33 +1096,112 @@
   </div>
 </div>
 
+<!-- Edit Transaction Modal -->
+<div class="modal-backdrop" id="edit-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-title" style="margin-bottom: 14px;">မှတ်တမ်း ပြင်ဆင်ရန်</div>
+    <form id="edit-tx-form">
+      <div class="edit-form-body">
+        <div class="type-toggle" style="margin-bottom: 4px;">
+          <button type="button" class="type-btn edit-type-btn active expense" data-edit-type="expense">ထွက်ငွေ</button>
+          <button type="button" class="type-btn edit-type-btn income" data-edit-type="income">ဝင်ငွေ</button>
+        </div>
+        <div>
+          <label class="field-label" for="edit-tx-title">အကြောင်းအရာ</label>
+          <input type="text" id="edit-tx-title" required />
+        </div>
+        <div>
+          <label class="field-label" for="edit-tx-amount">ငွေပမာဏ (MMK)</label>
+          <input type="number" id="edit-tx-amount" min="1" required />
+        </div>
+        <div>
+          <label class="field-label" for="edit-tx-date">ရက်စွဲ</label>
+          <input type="date" id="edit-tx-date" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn secondary" id="edit-cancel-btn">မလုပ်တော့ပါ</button>
+        <button type="submit" class="modal-btn primary">ပြင်ဆင်မည်</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
+  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function escapeHTML(str) {
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function formatDisplayDate(dateObj = new Date()) {
+    const day = String(dateObj.getDate()).padStart(2, '0');
+    const month = MONTH_NAMES[dateObj.getMonth()];
+    const year = dateObj.getFullYear();
+    return `${day} ${month} ${year}`;
+  }
+
+  function parseDateToISO(dateStr) {
+    if (!dateStr) return new Date().toISOString().slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+
+    const parts = dateStr.trim().split(/\s+/);
+    if (parts.length === 3) {
+      const day = String(parts[0]).padStart(2, '0');
+      const mIdx = MONTH_NAMES.findIndex(m => m.toLowerCase() === parts[1].toLowerCase());
+      const year = parts[2];
+      if (mIdx !== -1 && /^\d{4}$/.test(year)) {
+        return `${year}-${String(mIdx + 1).padStart(2, '0')}-${day}`;
+      }
+    }
+
+    const parsed = new Date(dateStr);
+    if (!isNaN(parsed.getTime())) {
+      return parsed.toISOString().slice(0, 10);
+    }
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function isoToDisplayDate(isoStr) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoStr);
+    if (!match) return formatDisplayDate(new Date());
+    const year = match[1];
+    const mIdx = Number(match[2]) - 1;
+    const day = match[3];
+    const mon = MONTH_NAMES[mIdx] || 'Jan';
+    return `${day} ${mon} ${year}`;
+  }
+
+  function getMonthKeyFromDate(dateStr) {
+    const iso = parseDateToISO(dateStr);
+    return iso.slice(0, 7); // "YYYY-MM"
+  }
+
+  function formatMonthLabel(monthKey) {
+    const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
+    if (!match) return monthKey;
+    const year = match[1];
+    const mIdx = Number(match[2]) - 1;
+    return `${MONTH_NAMES[mIdx] || match[2]} ${year}`;
+  }
+
   class Transaction {
-    constructor(title, amount, category, date = null) {
-      this.id = Date.now() + Math.floor(Math.random() * 10000);
+    constructor(title, amount, date = null, id = null) {
+      this.id = id || (Date.now() + Math.floor(Math.random() * 10000));
       this.title = title;
       this.amount = Number(amount);
-      this.category = category;
-      this.date = date || new Date().toLocaleDateString('en-GB', {
-        day: '2-digit', month: 'short', year: 'numeric'
-      });
+      this.date = date || formatDisplayDate(new Date());
     }
 
     static formatMMK(value) {
       return `${Math.abs(value).toLocaleString('en-US')} MMK`;
-    }
-
-    static getCategoryInfo(cat) {
-      const map = {
-        food: { icon: '🍜', label: 'စားသောက်စရိတ်' },
-        transport: { icon: '🚌', label: 'ခရီးစရိတ်' },
-        study: { icon: '📚', label: 'ကျောင်းသုံး' },
-        allowance: { icon: '💵', label: 'မုန့်ဖိုး/ဝင်ငွေ' },
-        other: { icon: '📦', label: 'အခြားအသုံးစရိတ်' }
-      };
-      return map[cat] || map.other;
     }
 
     getType() { return 'base'; }
@@ -975,21 +1233,39 @@
     constructor() {
       this.storageKey = 'student_wallet_pro_v1';
       this.budgetKey = 'student_wallet_budget_v1';
+      this.budgetMetaKey = 'student_wallet_budget_meta_v1';
 
       this.transactions = this.load();
       this.budgetLimit = Number(localStorage.getItem(this.budgetKey)) || 150000;
+      this.budgetMeta = JSON.parse(localStorage.getItem(this.budgetMetaKey) || 'null');
       this.currentFilter = 'all';
+      this.currentMonth = 'all';
       this.searchQuery = '';
     }
 
-    add(title, amount, category, type) {
+    add(title, amount, type) {
       const tx = type === 'income'
-        ? new Income(title, amount, category)
-        : new Expense(title, amount, category);
+        ? new Income(title, amount)
+        : new Expense(title, amount);
       this.transactions.unshift(tx);
       this.save();
       this.render();
       UIFeedback.showToast('စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။');
+    }
+
+    update(id, { title, amount, date, type }) {
+      const idx = this.transactions.findIndex(t => t.id === id);
+      if (idx === -1) return false;
+
+      const updatedTx = type === 'income'
+        ? new Income(title, amount, date, id)
+        : new Expense(title, amount, date, id);
+
+      this.transactions[idx] = updatedTx;
+      this.save();
+      this.render();
+      UIFeedback.showToast('မှတ်တမ်း ပြင်ဆင်ပြီးပါပြီ။');
+      return true;
     }
 
     remove(id) {
@@ -1001,6 +1277,7 @@
 
     executeClearAll() {
       this.transactions = [];
+      this.currentMonth = 'all';
       this.save();
       this.render();
       UIFeedback.showToast('မှတ်တမ်းအားလုံးကို ရှင်းလင်းပြီးပါပြီ။');
@@ -1011,25 +1288,49 @@
       this.render();
     }
 
+    setMonth(monthKey) {
+      this.currentMonth = monthKey;
+      this.render();
+    }
+
     setSearch(query) {
       this.searchQuery = query.trim().toLowerCase();
       this.render();
     }
 
-    setBudget(newLimit) {
+    setBudget(newLimit, meta = null) {
       const num = Number(newLimit);
       if (!num || isNaN(num) || num <= 0) return false;
-      this.budgetLimit = num;
+      this.budgetLimit = Math.round(num);
+      this.budgetMeta = meta;
       localStorage.setItem(this.budgetKey, String(this.budgetLimit));
+      if (meta) {
+        localStorage.setItem(this.budgetMetaKey, JSON.stringify(meta));
+      } else {
+        localStorage.removeItem(this.budgetMetaKey);
+      }
       this.render();
       UIFeedback.showToast('ကန့်သတ်ချက် ပြင်ဆင်ပြီးပါပြီ။');
       return true;
     }
 
-    getTotals() {
+    getAvailableMonths() {
+      const set = new Set();
+      for (const t of this.transactions) {
+        set.add(getMonthKeyFromDate(t.date));
+      }
+      return Array.from(set).sort().reverse();
+    }
+
+    getScopedTransactions() {
+      if (this.currentMonth === 'all') return this.transactions;
+      return this.transactions.filter(t => getMonthKeyFromDate(t.date) === this.currentMonth);
+    }
+
+    getTotals(list = this.transactions) {
       let income = 0;
       let expense = 0;
-      for (const t of this.transactions) {
+      for (const t of list) {
         if (t instanceof Income) income += t.amount;
         if (t instanceof Expense) expense += t.amount;
       }
@@ -1040,7 +1341,6 @@
       const serialized = this.transactions.map(t => ({
         title: t.title,
         amount: t.amount,
-        category: t.category,
         date: t.date,
         type: t.getType()
       }));
@@ -1051,8 +1351,8 @@
       const raw = JSON.parse(localStorage.getItem(this.storageKey)) || [];
       return raw.map(item =>
         item.type === 'income'
-          ? new Income(item.title, item.amount, item.category, item.date)
-          : new Expense(item.title, item.amount, item.category, item.date)
+          ? new Income(item.title, item.amount, item.date)
+          : new Expense(item.title, item.amount, item.date)
       );
     }
 
@@ -1060,10 +1360,10 @@
       const dataStr = JSON.stringify({
         exportedAt: new Date().toISOString(),
         budgetLimit: this.budgetLimit,
+        budgetMeta: this.budgetMeta,
         transactions: this.transactions.map(t => ({
           title: t.title,
           amount: t.amount,
-          category: t.category,
           date: t.date,
           type: t.getType()
         }))
@@ -1089,13 +1389,21 @@
 
           this.transactions = list.map(item =>
             item.type === 'income'
-              ? new Income(item.title, item.amount, item.category, item.date)
-              : new Expense(item.title, item.amount, item.category, item.date)
+              ? new Income(item.title, item.amount, item.date)
+              : new Expense(item.title, item.amount, item.date)
           );
           if (parsed.budgetLimit) {
             this.budgetLimit = Number(parsed.budgetLimit);
             localStorage.setItem(this.budgetKey, String(this.budgetLimit));
           }
+          if (parsed.budgetMeta) {
+            this.budgetMeta = parsed.budgetMeta;
+            localStorage.setItem(this.budgetMetaKey, JSON.stringify(parsed.budgetMeta));
+          } else {
+            this.budgetMeta = null;
+            localStorage.removeItem(this.budgetMetaKey);
+          }
+          this.currentMonth = 'all';
           this.save();
           this.render();
           UIFeedback.showToast('Backup ပြန်သွင်းပြီးပါပြီ။');
@@ -1106,22 +1414,69 @@
       reader.readAsText(file);
     }
 
-    renderBudget(expense) {
-      const pct = Math.min(100, Math.round((expense / this.budgetLimit) * 100));
-      const bar = document.getElementById('budget-bar');
+    renderMonthOptions() {
+      const selectEl = document.getElementById('month-select');
+      const months = this.getAvailableMonths();
+      if (this.currentMonth !== 'all' && !months.includes(this.currentMonth)) {
+        this.currentMonth = 'all';
+      }
 
+      let html = `<option value="all">လအားလုံး</option>`;
+      for (const mKey of months) {
+        const selected = mKey === this.currentMonth ? ' selected' : '';
+        html += `<option value="${mKey}"${selected}>${formatMonthLabel(mKey)}</option>`;
+      }
+      selectEl.innerHTML = html;
+    }
+
+    renderBudget(expense) {
+      const rawPct = Math.round((expense / this.budgetLimit) * 100);
+      const pct = Math.min(100, rawPct);
+      const bar = document.getElementById('budget-bar');
+      const alertEl = document.getElementById('budget-alert');
+      const subnoteEl = document.getElementById('budget-subnote');
+
+      const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
       document.getElementById('budget-text').textContent =
-        `သုံးပြီး: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(this.budgetLimit)}`;
-      document.getElementById('budget-percent').textContent = `${pct}%`;
+        `${scopePrefix}: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(this.budgetLimit)}`;
+      document.getElementById('budget-percent').textContent = `${rawPct}%`;
+
+      const notes = [];
+      if (this.budgetMeta && this.budgetMeta.mode === 'split') {
+        notes.push(`မုန့်ဖိုး ${Transaction.formatMMK(this.budgetMeta.allowance)} ÷ ${this.budgetMeta.months} လစာ`);
+      }
+      if (this.currentMonth === 'all') {
+        notes.push('မှတ်တမ်းအားလုံး၏ ထွက်ငွေနှင့် နှိုင်းယှဉ်ထားသည်');
+      }
+      subnoteEl.textContent = notes.join(' • ');
 
       bar.style.width = `${pct}%`;
       bar.classList.remove('warn', 'over');
-      if (pct >= 100) bar.classList.add('over');
-      else if (pct >= 75) bar.classList.add('warn');
+      alertEl.classList.remove('show');
+      alertEl.textContent = '';
+
+      if (expense > this.budgetLimit) {
+        const overAmt = expense - this.budgetLimit;
+        bar.classList.add('over');
+        alertEl.textContent = `⚠️ သတ်မှတ်ထားသော Limit ထက် ${Transaction.formatMMK(overAmt)} ကျော်လွန်နေပါသည်။`;
+        alertEl.classList.add('show');
+      } else if (rawPct === 100) {
+        bar.classList.add('over');
+        alertEl.textContent = '⚠️ သတ်မှတ်ထားသော Budget Limit အပြည့်သုံးပြီးပါပြီ။';
+        alertEl.classList.add('show');
+      } else if (rawPct >= 75) {
+        bar.classList.add('warn');
+      }
     }
 
     render() {
-      const { income, expense, balance } = this.getTotals();
+      this.renderMonthOptions();
+
+      const scopedList = this.getScopedTransactions();
+      const { income, expense, balance } = this.getTotals(scopedList);
+
+      document.getElementById('hero-scope-badge').textContent =
+        this.currentMonth === 'all' ? 'စုစုပေါင်း (All Time)' : formatMonthLabel(this.currentMonth);
 
       document.getElementById('balance-display').textContent =
         (balance < 0 ? '-' : '') + Transaction.formatMMK(balance);
@@ -1135,12 +1490,11 @@
       const listEl = document.getElementById('tx-list');
       listEl.innerHTML = '';
 
-      const filtered = this.transactions.filter(t => {
+      const filtered = scopedList.filter(t => {
         const matchType = this.currentFilter === 'all' || t.getType() === this.currentFilter;
-        const catLabel = Transaction.getCategoryInfo(t.category).label.toLowerCase();
         const matchQuery = !this.searchQuery ||
           t.title.toLowerCase().includes(this.searchQuery) ||
-          catLabel.includes(this.searchQuery);
+          t.date.toLowerCase().includes(this.searchQuery);
         return matchType && matchQuery;
       });
 
@@ -1151,22 +1505,23 @@
 
       filtered.forEach(t => {
         const isInc = t instanceof Income;
-        const catInfo = Transaction.getCategoryInfo(t.category);
+        const typeLabel = isInc ? 'ဝင်ငွေ' : 'ထွက်ငွေ';
         const li = document.createElement('li');
         li.className = 'tx-item';
         li.innerHTML = `
           <div class="tx-left">
-            <div class="cat-icon">${catInfo.icon}</div>
+            <div class="cat-icon ${t.getType()}">${isInc ? '↗' : '↘'}</div>
             <div class="tx-text">
-              <div class="tx-title">${t.title}</div>
-              <div class="tx-meta">${catInfo.label} • ${t.date}</div>
+              <div class="tx-title">${escapeHTML(t.title)}</div>
+              <div class="tx-meta">${typeLabel} • ${escapeHTML(t.date)}</div>
             </div>
           </div>
           <div class="tx-right">
             <div class="tx-amount ${t.getType()}">
               ${isInc ? '+' : '-'}${Transaction.formatMMK(t.amount)}
             </div>
-            <button class="del-btn" title="ဖျက်ရန်" onclick="walletApp.remove(${t.id})">✕</button>
+            <button type="button" class="action-icon-btn edit" title="ပြင်ဆင်ရန်" onclick="openEditModal(${t.id})">✎</button>
+            <button type="button" class="action-icon-btn del" title="ဖျက်ရန်" onclick="walletApp.remove(${t.id})">✕</button>
           </div>
         `;
         listEl.appendChild(li);
@@ -1193,12 +1548,45 @@
     weekday: 'short', day: '2-digit', month: 'short'
   });
 
+  // Budget Editor (Direct & Allowance Split Modes)
   const budgetEditor = document.getElementById('budget-editor');
   const budgetInput = document.getElementById('budget-input');
+  const allowanceTotalInput = document.getElementById('allowance-total-input');
+  const allowanceMonthsInput = document.getElementById('allowance-months-input');
+  const splitPreview = document.getElementById('split-preview');
+  let budgetMode = 'direct';
+
+  function setBudgetMode(mode) {
+    budgetMode = mode;
+    document.querySelectorAll('.budget-mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.budgetMode === mode);
+    });
+    document.getElementById('budget-panel-direct').classList.toggle('active', mode === 'direct');
+    document.getElementById('budget-panel-split').classList.toggle('active', mode === 'split');
+  }
+
+  function updateSplitPreview() {
+    const total = Number(allowanceTotalInput.value);
+    const months = Number(allowanceMonthsInput.value);
+    if (total > 0 && months > 0) {
+      const monthly = Math.round(total / months);
+      splitPreview.textContent = `တစ်လစာ Budget Limit: ${Transaction.formatMMK(monthly)}`;
+    } else {
+      splitPreview.textContent = 'တစ်လစာ Budget Limit: 0 MMK';
+    }
+  }
+
+  allowanceTotalInput.addEventListener('input', updateSplitPreview);
+  allowanceMonthsInput.addEventListener('input', updateSplitPreview);
+
+  document.querySelectorAll('.budget-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setBudgetMode(btn.dataset.budgetMode);
+    });
+  });
 
   function closeBudgetEditor() {
     budgetEditor.classList.remove('active');
-    budgetInput.value = '';
   }
 
   document.getElementById('set-budget-btn').addEventListener('click', () => {
@@ -1207,30 +1595,59 @@
     } else {
       budgetEditor.classList.add('active');
       budgetInput.value = walletApp.budgetLimit;
-      budgetInput.focus();
-      budgetInput.select();
+      if (walletApp.budgetMeta && walletApp.budgetMeta.mode === 'split') {
+        setBudgetMode('split');
+        allowanceTotalInput.value = walletApp.budgetMeta.allowance;
+        allowanceMonthsInput.value = walletApp.budgetMeta.months;
+        updateSplitPreview();
+      } else {
+        setBudgetMode('direct');
+        budgetInput.focus();
+        budgetInput.select();
+      }
     }
   });
 
   function saveBudgetFromInput() {
-    if (walletApp.setBudget(budgetInput.value)) {
-      closeBudgetEditor();
+    if (budgetMode === 'split') {
+      const allowance = Number(allowanceTotalInput.value);
+      const months = Number(allowanceMonthsInput.value);
+      if (!allowance || allowance <= 0) {
+        allowanceTotalInput.focus();
+        return;
+      }
+      if (!months || months <= 0) {
+        allowanceMonthsInput.focus();
+        return;
+      }
+      const monthlyLimit = Math.round(allowance / months);
+      if (walletApp.setBudget(monthlyLimit, { mode: 'split', allowance, months })) {
+        closeBudgetEditor();
+      }
     } else {
-      budgetInput.focus();
+      if (walletApp.setBudget(budgetInput.value, null)) {
+        closeBudgetEditor();
+      } else {
+        budgetInput.focus();
+      }
     }
   }
 
   document.getElementById('budget-save-btn').addEventListener('click', saveBudgetFromInput);
   document.getElementById('budget-cancel-btn').addEventListener('click', closeBudgetEditor);
-  budgetInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      saveBudgetFromInput();
-    } else if (e.key === 'Escape') {
-      closeBudgetEditor();
-    }
+
+  [budgetInput, allowanceTotalInput, allowanceMonthsInput].forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveBudgetFromInput();
+      } else if (e.key === 'Escape') {
+        closeBudgetEditor();
+      }
+    });
   });
 
+  // Clear All Confirm Modal
   const confirmModal = document.getElementById('confirm-modal');
 
   function openConfirmModal() {
@@ -1258,19 +1675,73 @@
     if (e.target === confirmModal) closeConfirmModal();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && confirmModal.classList.contains('open')) {
-      closeConfirmModal();
+  // Edit Transaction Modal
+  const editModal = document.getElementById('edit-modal');
+  let editingTxId = null;
+  let editingTxType = 'expense';
+
+  function setEditType(type) {
+    editingTxType = type;
+    document.querySelectorAll('.edit-type-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.editType === type);
+    });
+  }
+
+  document.querySelectorAll('.edit-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => setEditType(btn.dataset.editType));
+  });
+
+  function openEditModal(id) {
+    const tx = walletApp.transactions.find(t => t.id === id);
+    if (!tx) return;
+    editingTxId = id;
+    setEditType(tx.getType());
+    document.getElementById('edit-tx-title').value = tx.title;
+    document.getElementById('edit-tx-amount').value = tx.amount;
+    document.getElementById('edit-tx-date').value = parseDateToISO(tx.date);
+    editModal.classList.add('open');
+    editModal.setAttribute('aria-hidden', 'false');
+    document.getElementById('edit-tx-title').focus();
+  }
+
+  function closeEditModal() {
+    editingTxId = null;
+    editModal.classList.remove('open');
+    editModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('edit-cancel-btn').addEventListener('click', closeEditModal);
+  editModal.addEventListener('click', (e) => {
+    if (e.target === editModal) closeEditModal();
+  });
+
+  document.getElementById('edit-tx-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (editingTxId === null) return;
+    const title = document.getElementById('edit-tx-title').value.trim();
+    const amount = Number(document.getElementById('edit-tx-amount').value);
+    const isoDate = document.getElementById('edit-tx-date').value;
+    if (!title || amount <= 0 || !isoDate) return;
+
+    const formattedDate = isoToDisplayDate(isoDate);
+    if (walletApp.update(editingTxId, { title, amount, date: formattedDate, type: editingTxType })) {
+      closeEditModal();
     }
   });
 
-  document.querySelectorAll('.type-btn').forEach(btn => {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (confirmModal.classList.contains('open')) closeConfirmModal();
+      if (editModal.classList.contains('open')) closeEditModal();
+    }
+  });
+
+  // Add Transaction Form
+  document.querySelectorAll('.type-btn:not(.edit-type-btn)').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.type-btn:not(.edit-type-btn)').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedType = btn.dataset.type;
-      document.getElementById('tx-category').value =
-        selectedType === 'income' ? 'allowance' : 'food';
     });
   });
 
@@ -1282,6 +1753,10 @@
     });
   });
 
+  document.getElementById('month-select').addEventListener('change', (e) => {
+    walletApp.setMonth(e.target.value);
+  });
+
   document.getElementById('search-input').addEventListener('input', (e) => {
     walletApp.setSearch(e.target.value);
   });
@@ -1290,13 +1765,12 @@
     e.preventDefault();
     const titleInput = document.getElementById('tx-title');
     const amountInput = document.getElementById('tx-amount');
-    const categoryInput = document.getElementById('tx-category');
 
     const title = titleInput.value.trim();
     const amount = Number(amountInput.value);
     if (!title || amount <= 0) return;
 
-    walletApp.add(title, amount, categoryInput.value, selectedType);
+    walletApp.add(title, amount, selectedType);
     titleInput.value = '';
     amountInput.value = '';
     titleInput.focus();
@@ -1314,42 +1788,44 @@
   walletApp.render();
 
   document.getElementById('copyright-year').textContent = new Date().getFullYear();
-  
+
   if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
-
-let deferredPrompt;
-const installBtn = document.getElementById('installBtn');
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (installBtn) {
-    installBtn.style.display = 'inline-block';
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
-});
 
-if (installBtn) {
-  installBtn.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    if (outcome === 'accepted') {
-      installBtn.style.display = 'none';
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) {
+      installBtn.style.display = 'inline-block';
     }
   });
-}
 
-window.addEventListener('appinstalled', () => {
-  deferredPrompt = null;
   if (installBtn) {
-    installBtn.style.display = 'none';
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+        UIFeedback.showToast('Home Screen ထဲ Install လုပ်ပြီးပါပြီ။');
+      }
+    });
   }
-});
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installBtn) {
+      installBtn.style.display = 'none';
+    }
+    UIFeedback.showToast('Home Screen ထဲ Install လုပ်ပြီးပါပြီ။');
+  });
 </script>
 
 </body>
