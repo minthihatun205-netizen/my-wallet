@@ -1114,7 +1114,7 @@
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="modal-icon info">⬇</div>
     <div class="modal-title">Backup ဖိုင် သိမ်းမှာလား?</div>
-    <div class="modal-desc">လက်ရှိ မှတ်တမ်းများနှင့် Budget Limit ကို JSON ဖိုင်အဖြစ် ဖုန်းထဲ သိမ်းဆည်းပါမည်။</div>
+    <div class="modal-desc">လက်ရှိ မှတ်တမ်းများကို JSON ဖိုင်အဖြစ် ဖုန်းထဲ သိမ်းဆည်းပါမည်။</div>
     <div class="modal-actions">
       <button type="button" class="modal-btn secondary" id="backup-cancel-btn">မလုပ်တော့ပါ</button>
       <button type="button" class="modal-btn primary" id="backup-confirm-btn">သိမ်းမည်</button>
@@ -2007,7 +2007,85 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        function promptUserToRefresh(worker) {
+          if (!navigator.serviceWorker.controller) return;
+          if (document.getElementById('update-banner')) return;
+
+          const banner = document.createElement('div');
+          banner.id = 'update-banner';
+          banner.style.cssText = `
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #312e81;
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1200;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: calc(100vw - 24px);
+          `;
+
+          const text = document.createElement('span');
+          text.textContent = '✨ Update အသစ်ရပါပြီ';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Update တင်မည်';
+          btn.style.cssText = `
+            background: #ffffff;
+            color: #312e81;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+          `;
+
+          btn.addEventListener('click', () => {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+          });
+
+          banner.appendChild(text);
+          banner.appendChild(btn);
+          document.body.appendChild(banner);
+        }
+
+        if (reg.waiting) {
+          promptUserToRefresh(reg.waiting);
+        }
+
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              promptUserToRefresh(newWorker);
+            }
+          });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', async () => {
+          if (refreshing) return;
+          refreshing = true;
+
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((key) => caches.delete(key)));
+          }
+
+          window.location.reload();
+        });
+      }).catch(() => {});
     });
   }
 
