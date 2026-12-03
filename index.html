@@ -2150,6 +2150,13 @@
     }
     UIFeedback.showToast('Home Screen ထဲ Install လုပ်ပြီးပါပြီ။');
   });
+  window.addEventListener('offline', () => {
+    UIFeedback.showToast('📴 Offline ဖြစ်နေပါသည်။');
+  });
+
+  window.addEventListener('online', () => {
+    UIFeedback.showToast('🌐 အင်တာနက် ပြန်ရပါပြီ။');
+  });
 </script>
 
 </body>
