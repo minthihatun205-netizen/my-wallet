@@ -61,7 +61,7 @@
       background-color: var(--bg-main);
       color: var(--text-dark);
       line-height: 1.5;
-      padding: 20px 14px 56px;
+      padding: 18px 14px 52px;
       display: flex;
       justify-content: center;
       transition: background-color 0.25s, color 0.25s;
@@ -77,7 +77,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 10px;
     }
 
@@ -89,9 +89,9 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #312e81, #4f46e5);
       color: #ffffff;
       display: inline-flex;
@@ -110,7 +110,7 @@
     }
 
     .brand h1 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
     }
 
@@ -118,7 +118,7 @@
       font-size: 12px;
       color: var(--text-muted);
       background: var(--surface);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       white-space: nowrap;
@@ -128,10 +128,10 @@
       background: var(--surface);
       color: var(--text-dark);
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      min-height: 38px;
+      padding: 7px 11px;
+      min-height: 36px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -146,10 +146,10 @@
     .hero-card {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 20px;
       box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.45);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-top {
@@ -178,7 +178,7 @@
     .hero-balance {
       font-size: clamp(26px, 7vw, 34px);
       font-weight: 700;
-      margin: 6px 0 18px;
+      margin: 6px 0 16px;
       letter-spacing: -0.5px;
       word-break: break-word;
     }
@@ -192,7 +192,7 @@
     .stat-box {
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(8px);
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       min-width: 0;
@@ -218,7 +218,7 @@
     .dot.exp { background-color: #f87171; }
 
     .stat-value {
-      font-size: clamp(13px, 3.8vw, 16px);
+      font-size: clamp(13px, 3.8vw, 15px);
       font-weight: 700;
       margin-top: 4px;
       word-break: break-word;
@@ -227,10 +227,10 @@
     .card {
       background: var(--surface);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px 18px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-header-flex {
@@ -238,13 +238,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-title {
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .link-btn {
@@ -255,7 +255,7 @@
       font-weight: 600;
       padding: 6px 11px;
       min-height: 34px;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
@@ -325,69 +325,51 @@
       gap: 8px;
     }
 
-    .shared-pool-box {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+    .spread-control-group {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 12px;
-    }
-
-    .shared-pool-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    .shared-pool-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(79, 70, 229, 0.12);
-      color: var(--primary);
-    }
-
-    .shared-pool-meta {
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .shared-pool-adjust {
-      font-weight: 600;
-      color: var(--warning);
-      line-height: 1.65;
-    }
-
-    .shared-pool-adjust.reduced {
-      color: var(--expense);
-    }
-
-    .shared-pool-adjust.healthy {
-      color: var(--income);
+      margin-top: 2px;
     }
 
     .inline-check-row {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-dark);
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
       cursor: pointer;
       user-select: none;
+      align-self: flex-start;
+      transition: all 0.2s ease;
+    }
+
+    .inline-check-row:hover {
+      color: var(--text-dark);
+      border-color: var(--border);
+    }
+
+    .inline-check-row.active {
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.08);
+      border-color: rgba(79, 70, 229, 0.25);
+      font-weight: 600;
+    }
+
+    body.dark .inline-check-row.active {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.35);
     }
 
     .inline-check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      min-height: 18px;
+      width: 15px;
+      height: 15px;
+      min-height: 15px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
@@ -398,27 +380,34 @@
       flex-direction: column;
       gap: 8px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px dashed var(--border);
     }
 
     .spread-box.active {
       display: flex;
     }
 
-    .spread-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 8px;
+    .spread-input-row {
+      display: flex;
       align-items: center;
+      gap: 8px;
     }
 
-    .spread-row input,
-    .spread-row select {
-      min-height: 38px;
-      padding: 8px 10px;
+    .spread-box input {
+      min-height: 36px;
+      padding: 7px 10px;
       font-size: 13px;
+      width: 110px;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .spread-unit-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .spread-preview {
@@ -441,15 +430,6 @@
     .tx-badge.spread {
       background: rgba(79, 70, 229, 0.14);
       color: var(--primary);
-    }
-
-    .tx-badge.shared {
-      background: rgba(245, 158, 11, 0.16);
-      color: #d97706;
-    }
-
-    body.dark .tx-badge.shared {
-      color: #fbbf24;
     }
 
     .split-preview {
@@ -516,9 +496,9 @@
       gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 4px;
-      margin-bottom: 10px;
-      line-height: 1.65;
+      margin-top: 2px;
+      margin-bottom: 8px;
+      line-height: 1.6;
       flex-wrap: wrap;
     }
 
@@ -526,8 +506,8 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--income);
-      margin-top: 10px;
-      line-height: 1.65;
+      margin-top: 8px;
+      line-height: 1.6;
     }
 
     .budget-remaining.warn {
@@ -542,10 +522,10 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed var(--border);
-      line-height: 1.75;
+      line-height: 1.7;
     }
 
     .reserve-status.safe {
@@ -558,7 +538,7 @@
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
@@ -582,12 +562,12 @@
       background: var(--surface-2);
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .type-btn {
-      padding: 10px;
-      min-height: 42px;
+      padding: 9px;
+      min-height: 40px;
       border: none;
       border-radius: 9px;
       font-size: 13px;
@@ -619,11 +599,11 @@
 
     input, select {
       width: 100%;
-      min-height: 44px;
-      padding: 11px 14px;
+      min-height: 42px;
+      padding: 10px 13px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       font-family: inherit;
       color: var(--text-dark);
       background: var(--surface);
@@ -637,8 +617,8 @@
 
     .submit-btn {
       width: 100%;
-      min-height: 44px;
-      padding: 12px;
+      min-height: 42px;
+      padding: 11px;
       background: var(--primary);
       color: white;
       border: none;
@@ -647,17 +627,22 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
-      margin-top: 2px;
     }
 
     .submit-btn:hover {
       background: var(--primary-hover);
     }
 
+    /* Clean & spacious History Toolbar */
     .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
@@ -665,49 +650,89 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .filter-controls {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: 148px 1fr;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .filter-tabs {
+    .select-wrap {
+      position: relative;
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 6px 12px;
-      min-height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+      align-items: center;
+      width: 100%;
     }
 
     .month-select {
-      width: auto;
-      min-width: 124px;
-      min-height: 34px;
-      padding: 5px 10px;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 30px 7px 12px;
       font-size: 12px;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text-dark);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 11px;
+      font-size: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      padding: 6px 8px;
+      min-height: 32px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-input {
+      min-height: 40px;
+      padding: 9px 13px;
+      font-size: 13px;
+      background: var(--surface-2);
+      border-radius: 11px;
     }
 
     .tx-list {
@@ -721,7 +746,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -739,13 +764,13 @@
     }
 
     .cat-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       background: var(--surface-2);
       flex-shrink: 0;
@@ -781,7 +806,7 @@
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -801,8 +826,8 @@
       color: var(--text-muted);
       cursor: pointer;
       font-size: 14px;
-      min-width: 32px;
-      min-height: 32px;
+      min-width: 30px;
+      min-height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -822,16 +847,16 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 18px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
       background: var(--surface);
       border-radius: 16px;
       border: 1px dashed var(--border);
     }
 
     .footer-tools {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
       justify-content: center;
       gap: 8px;
@@ -843,7 +868,7 @@
       color: var(--text-muted);
       border: 1px solid var(--border);
       padding: 8px 12px;
-      min-height: 38px;
+      min-height: 36px;
       border-radius: 9px;
       font-size: 12px;
       cursor: pointer;
@@ -1037,7 +1062,7 @@
 
     .app-footer {
       width: 100%;
-      margin-top: 26px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       text-align: center;
@@ -1065,11 +1090,12 @@
 
     @media (max-width: 480px) {
       body {
-        padding: 16px 12px 48px;
+        padding: 14px 12px 46px;
       }
 
       .header {
         flex-wrap: wrap;
+        margin-bottom: 14px;
       }
 
       .header-actions {
@@ -1077,22 +1103,23 @@
       }
 
       .hero-card {
-        padding: 18px;
+        padding: 17px;
         border-radius: 18px;
+        margin-bottom: 14px;
       }
 
-      .card {
-        padding: 15px;
+      .card, .toolbar {
+        padding: 14px;
         border-radius: 16px;
+        margin-bottom: 14px;
       }
 
       .split-grid {
         grid-template-columns: 1fr;
       }
 
-      .history-header {
-        align-items: flex-start;
-        flex-direction: column;
+      .filter-top-row {
+        grid-template-columns: 1fr;
       }
 
       .footer-tools {
@@ -1112,7 +1139,7 @@
   <div class="header">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
           <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
           <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
@@ -1145,7 +1172,7 @@
     </div>
   </div>
 
-  <div class="card" style="padding: 16px 18px;">
+  <div class="card">
     <div class="card-header-flex" style="margin-bottom: 6px;">
       <span class="card-title" style="font-size: 14px; margin-bottom: 0;">ထွက်ငွေ သုံးစွဲမှုကန့်သတ်ချက် (Budget Limit)</span>
       <button type="button" class="link-btn" id="set-budget-btn">ကန့်သတ်ချက် ပြင်ရန်</button>
@@ -1170,7 +1197,7 @@
       </div>
 
       <div>
-        <label class="field-label" for="reserve-input">ယခုလအတွက်ချန်ထားလိုသောစုငွေပမာဏ (MMK)</label>
+        <label class="field-label" for="reserve-input">ချန်ထားလိုသောစုငွေပမာဏ (MMK)</label>
         <input type="number" id="reserve-input" min="0" placeholder="စုမည့်ငွေ (ဥပမာ - 10000)" />
       </div>
 
@@ -1189,7 +1216,6 @@
     </div>
     <div class="budget-remaining" id="budget-remaining">သုံးနိုင်သေးသည်: 150,000 MMK</div>
     <div class="reserve-status" id="reserve-status" style="display: none;"></div>
-
   </div>
 
   <div class="card">
@@ -1205,16 +1231,20 @@
         <input type="text" id="tx-title" placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး)" required />
         <input type="number" id="tx-amount" placeholder="ငွေပမာဏ (MMK)" min="1" required />
 
-        <label class="inline-check-row" id="spread-toggle-row">
-          <input type="checkbox" id="tx-spread-toggle" />
-          <span>📅 ကြိုတင်ဝယ်ယူခြင်း (ဥပမာ - ၃ လစာ / ၄ လစာ)</span>
-        </label>
+        <div class="spread-control-group" id="spread-control-group">
+          <label class="inline-check-row" id="spread-toggle-row">
+            <input type="checkbox" id="tx-spread-toggle" />
+            <span>ကြိုဝယ်ယူခြင်း (ဥပမာ - ၃ လစာ)</span>
+          </label>
 
-        <div class="spread-box" id="spread-box">
-          <input type="number" id="tx-spread-months" min="2" max="24" value="3" placeholder="လအရေအတွက် (ဥပမာ - ၃)" />
-          <div class="spread-preview" id="spread-preview">ယခုလမှစပြီး လအလိုက် ခွဲဝေသတ်မှတ်ပါမည်။</div>
+          <div class="spread-box" id="spread-box">
+            <div class="spread-input-row">
+              <input type="number" id="tx-spread-months" min="2" max="24" value="3" placeholder="၃" />
+              <span class="spread-unit-label">လစာ ကြိုဝယ်ထားသည်။</span>
+            </div>
+            <div class="spread-preview" id="spread-preview">ယခုလမှစပြီး လအလိုက် Limit ထဲမှနှုတ်ပါမည်။။</div>
+          </div>
         </div>
-
       </div>
       <button type="submit" class="submit-btn">မှတ်တမ်းတင်မည်။</button>
     </form>
@@ -1223,18 +1253,25 @@
   <div class="toolbar">
     <div class="history-header">
       <div class="card-title" style="margin: 0;">အသုံးစရိတ်မှတ်တမ်း</div>
-      <div class="filter-controls">
-        <select id="month-select" class="month-select" title="လအလိုက် စစ်ထုတ်ရန်">
-          <option value="all">လအားလုံး</option>
-        </select>
+    </div>
+
+    <div class="filter-controls">
+      <div class="filter-top-row">
+        <div class="select-wrap">
+          <select id="month-select" class="month-select" title="လအလိုက် စစ်ထုတ်ရန်">
+            <option value="all">လအားလုံး</option>
+          </select>
+        </div>
+
         <div class="filter-tabs">
           <button type="button" class="filter-btn active" data-filter="all">အားလုံး</button>
           <button type="button" class="filter-btn" data-filter="income">ဝင်ငွေ</button>
           <button type="button" class="filter-btn" data-filter="expense">ထွက်ငွေ</button>
         </div>
       </div>
+
+      <input type="search" id="search-input" class="search-input" placeholder="🔍 မှတ်တမ်းထဲမှ ရှာဖွေရန်..." />
     </div>
-    <input type="search" id="search-input" placeholder="🔍 မှတ်တမ်းထဲမှ ရှာဖွေရန်..." />
   </div>
 
   <ul class="tx-list" id="tx-list"></ul>
@@ -1333,13 +1370,14 @@
 <script>
   const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const PROFIT_RECOVERY_MULTIPLIER = 1.3;
-  const APP_VERSION = 'v3.3';
+  const APP_VERSION = 'v3.4';
   const RELEASE_NOTES = {
-    'v3.4': [
-        ,
+    'v3.5': [
+      
     ],
-    'v3.3': [
+    'v3.4': [
       '၃ လစာ၊ ၄ လစာ စသဖြင့် ကြိုဝယ်သော ထွက်ငွေများကိုပါ မှတ်တမ်းတင်နိုင်သည့်စနစ် ထပ်ထည့်ထားပါသည်။',
+      'UI နှင့် Filter အကွက်များကို ပိုမိုသပ်ရပ်ပြီး ရှင်းလင်းအောင် ပြန်လည်ညှိထားပါသည်။'
     ]
   };
 
@@ -1455,16 +1493,6 @@
     return `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
   }
 
-  function buildDateForMonthKey(monthKey, dayNum = null) {
-    const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
-    if (!match) return formatDisplayDate(new Date());
-    const year = Number(match[1]);
-    const mIdx = Number(match[2]) - 1;
-    const maxDay = new Date(year, mIdx + 1, 0).getDate();
-    const targetDay = dayNum ? Math.min(dayNum, maxDay) : 1;
-    return formatDisplayDate(new Date(year, mIdx, targetDay));
-  }
-
   class StudentWalletApp {
     constructor() {
       this.storageKey = 'student_wallet_pro_v1';
@@ -1503,7 +1531,7 @@
       this.render();
 
       if (type === 'expense' && spreadMonths > 1) {
-        UIFeedback.showToast(`${spreadMonths} မှတ်တမ်းတင်ပြီးပါပြီ (လစဉ် Budget Limit ထဲ တစ်လချင်းစီ နှုတ်ပါမည်)။`);
+        UIFeedback.showToast(`${spreadMonths} လစာ မှတ်တမ်းတင်ပြီးပါပြီ။ (လစဉ် Budget Limit ထဲမှနှုတ်ပါမည်)။`);
       } else {
         UIFeedback.showToast('စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။');
       }
@@ -1598,7 +1626,7 @@
       return `${year}-${String(month).padStart(2, '0')}`;
     }
 
-    getBudgetExpenseForMonth(targetMonthKey, scopedList) {
+    getBudgetExpenseForMonth(targetMonthKey) {
       let total = 0;
       for (const t of this.transactions) {
         if (!(t instanceof Expense)) continue;
@@ -1749,7 +1777,6 @@
           amount: t.amount,
           date: t.date,
           type: t.getType(),
-          isShared: Boolean(t.isShared),
           spreadPlan: t.spreadPlan || null
         }))
       }, null, 2);
@@ -1772,11 +1799,13 @@
           const list = Array.isArray(parsed) ? parsed : parsed.transactions;
           if (!Array.isArray(list)) throw new Error('Invalid format');
 
-          this.transactions = list.map(item =>
-            item.type === 'income'
+          this.transactions = list.map(item => {
+            const tx = item.type === 'income'
               ? new Income(item.title, item.amount, item.date)
-              : new Expense(item.title, item.amount, item.date)
-          );
+              : new Expense(item.title, item.amount, item.date);
+            if (item.spreadPlan) tx.spreadPlan = item.spreadPlan;
+            return tx;
+          });
           if (parsed.budgetLimit) {
             this.budgetLimit = Number(parsed.budgetLimit);
             localStorage.setItem(this.budgetKey, String(this.budgetLimit));
@@ -1787,13 +1816,6 @@
           } else {
             this.reserveTarget = 0;
             localStorage.removeItem(this.reserveKey);
-          }
-          if (parsed.sharedPoolInitial !== undefined) {
-            this.sharedPoolInitial = Math.max(0, Math.round(Number(parsed.sharedPoolInitial) || 0));
-            localStorage.setItem(this.sharedPoolKey, String(this.sharedPoolInitial));
-          } else {
-            this.sharedPoolInitial = 0;
-            localStorage.removeItem(this.sharedPoolKey);
           }
           if (parsed.budgetMeta) {
             this.budgetMeta = parsed.budgetMeta;
@@ -1834,7 +1856,6 @@
         : this.currentMonth;
 
       const plan = this.getEffectiveMonthlyPlan(activeMonthKey);
-      const grossLimit = plan.grossLimit;
       const baseSpendLimit = plan.effectiveSpendLimit;
       const reservePool = plan.effectiveReserve;
       const totalAllowed = baseSpendLimit + reservePool;
@@ -1848,9 +1869,7 @@
       const reserveStatusEl = document.getElementById('reserve-status');
 
       const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
-      const limitLabel = reservePool > 0
-        ? `Limit: ${Transaction.formatMMK(baseSpendLimit)}`
-        : `Limit: ${Transaction.formatMMK(baseSpendLimit)}`;
+      const limitLabel = `Limit: ${Transaction.formatMMK(baseSpendLimit)}`;
 
       document.getElementById('budget-text').textContent = `${scopePrefix}: ${Transaction.formatMMK(expense)} / ${limitLabel}`;
       document.getElementById('budget-percent').textContent = `${rawPct}%`;
@@ -1862,9 +1881,13 @@
 
       let autoAdjustNote = '';
       if (plan.carriedOverDebt > 0) {
-        autoAdjustNote = `🔄 ${formatMonthLabel(plan.prevMonthKey)} မှ စိုက်ငွေ ${Transaction.formatMMK(plan.carriedOverDebt)} ကို သုံးရန်ငွေထဲမှ Auto နုတ်ယူထားပြီး စုငွေကို ${Transaction.formatMMK(reservePool)} သို့ တိုးညှိထားပါသည်\n\n`;
+        autoAdjustNote = `🔄 ${formatMonthLabel(plan.prevMonthKey)} မှ စိုက်ငွေ ${Transaction.formatMMK(plan.carriedOverDebt)} ကို သုံးရန်ငွေထဲမှ Auto နုတ်ယူထားပြီး စုငွေကို ${Transaction.formatMMK(reservePool)} သို့ တိုးညှိထားပါသည်
+
+`;
       } else if (plan.isBoostedProfit) {
-        autoAdjustNote = `📈 ${formatMonthLabel(plan.prevMonthKey)} အတွက် စုငွေပြန်ဖြည့်ရန် ${Transaction.formatMMK(reservePool)} (+30%) တိုးထားပါသည်\n\n`;
+        autoAdjustNote = `📈 ${formatMonthLabel(plan.prevMonthKey)} အတွက် စုငွေပြန်ဖြည့်ရန် ${Transaction.formatMMK(reservePool)} (+30%) တိုးထားပါသည်
+
+`;
       }
 
       if (expense <= baseSpendLimit) {
@@ -1905,10 +1928,9 @@
         reserveStatusEl.style.display = 'block';
         reserveStatusEl.style.whiteSpace = 'pre-line';
         reserveStatusEl.classList.add('dipped');
-        reserveStatusEl.textContent = `${autoAdjustNote}⚠️ စုငွေကုန်သွားပါသဖြင့် နောက်လထဲမှ ${Transaction.formatMMK(fromNextMonth)} စိုက်သုံးနေပါပြီ။\n(နောက်လတွင် Auto ပြန်နုတ်ပါမည်။)`;
+        reserveStatusEl.textContent = `${autoAdjustNote}⚠️ စုငွေကုန်သွားပါသဖြင့် နောက်လထဲမှ ${Transaction.formatMMK(fromNextMonth)} စိုက်သုံးနေပါပြီ။
+(နောက်လတွင် Auto ပြန်နုတ်ပါမည်။)`;
       }
-
-
     }
 
     render() {
@@ -1930,7 +1952,7 @@
       const budgetMonthKey = this.currentMonth === 'all'
         ? new Date().toISOString().slice(0, 7)
         : this.currentMonth;
-      const budgetExpense = this.getBudgetExpenseForMonth(budgetMonthKey, scopedList);
+      const budgetExpense = this.getBudgetExpenseForMonth(budgetMonthKey);
       this.renderBudget(budgetExpense);
 
       const listEl = document.getElementById('tx-list');
@@ -2258,6 +2280,7 @@
   const spreadBox = document.getElementById('spread-box');
   const spreadMonthsInput = document.getElementById('tx-spread-months');
   const spreadPreviewEl = document.getElementById('spread-preview');
+  const spreadControlGroup = document.getElementById('spread-control-group');
   const spreadToggleRow = document.getElementById('spread-toggle-row');
 
   function refreshSpreadPreview() {
@@ -2270,7 +2293,9 @@
   }
 
   spreadToggle.addEventListener('change', () => {
-    spreadBox.classList.toggle('active', spreadToggle.checked && selectedType === 'expense');
+    const active = spreadToggle.checked && selectedType === 'expense';
+    spreadToggleRow.classList.toggle('active', active);
+    spreadBox.classList.toggle('active', active);
     refreshSpreadPreview();
   });
   spreadMonthsInput.addEventListener('input', refreshSpreadPreview);
@@ -2278,12 +2303,15 @@
 
   function syncTypeVisibility() {
     const isExp = selectedType === 'expense';
-    spreadToggleRow.style.display = isExp ? 'flex' : 'none';
+    spreadControlGroup.style.display = isExp ? 'flex' : 'none';
     if (!isExp) {
       spreadToggle.checked = false;
+      spreadToggleRow.classList.remove('active');
       spreadBox.classList.remove('active');
     } else {
-      spreadBox.classList.toggle('active', spreadToggle.checked);
+      const active = spreadToggle.checked;
+      spreadToggleRow.classList.toggle('active', active);
+      spreadBox.classList.toggle('active', active);
     }
   }
   syncTypeVisibility();
