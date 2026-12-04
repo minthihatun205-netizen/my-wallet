@@ -325,6 +325,133 @@
       gap: 8px;
     }
 
+    .shared-pool-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .shared-pool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .shared-pool-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--primary);
+    }
+
+    .shared-pool-meta {
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .shared-pool-adjust {
+      font-weight: 600;
+      color: var(--warning);
+      line-height: 1.65;
+    }
+
+    .shared-pool-adjust.reduced {
+      color: var(--expense);
+    }
+
+    .shared-pool-adjust.healthy {
+      color: var(--income);
+    }
+
+    .inline-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .inline-check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .spread-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .spread-box.active {
+      display: flex;
+    }
+
+    .spread-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .spread-row input,
+    .spread-row select {
+      min-height: 38px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .spread-preview {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .tx-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .tx-badge.spread {
+      background: rgba(79, 70, 229, 0.14);
+      color: var(--primary);
+    }
+
+    .tx-badge.shared {
+      background: rgba(245, 158, 11, 0.16);
+      color: #d97706;
+    }
+
+    body.dark .tx-badge.shared {
+      color: #fbbf24;
+    }
+
     .split-preview {
       font-size: 12px;
       font-weight: 600;
@@ -801,6 +928,19 @@
       margin-bottom: 18px;
     }
 
+    .whats-new-list {
+      text-align: left;
+      padding-left: 18px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text-dark);
+    }
+
+    .whats-new-list li {
+      margin-bottom: 6px;
+    }
+
     .edit-form-body {
       display: flex;
       flex-direction: column;
@@ -1030,7 +1170,7 @@
       </div>
 
       <div>
-        <label class="field-label" for="reserve-input">Limit ထဲမှ ချန်ထားလိုသောစုငွေပမာဏ (MMK)</label>
+        <label class="field-label" for="reserve-input">ယခုလအတွက်ချန်ထားလိုသောစုငွေပမာဏ (MMK)</label>
         <input type="number" id="reserve-input" min="0" placeholder="စုမည့်ငွေ (ဥပမာ - 10000)" />
       </div>
 
@@ -1049,6 +1189,7 @@
     </div>
     <div class="budget-remaining" id="budget-remaining">သုံးနိုင်သေးသည်: 150,000 MMK</div>
     <div class="reserve-status" id="reserve-status" style="display: none;"></div>
+
   </div>
 
   <div class="card">
@@ -1061,10 +1202,21 @@
 
     <form id="tx-form">
       <div class="form-fields">
-        <input type="text" id="tx-title" placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး)" required />
+        <input type="text" id="tx-title" placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး၊ ၃ လစာ)" required />
         <input type="number" id="tx-amount" placeholder="ငွေပမာဏ (MMK)" min="1" required />
+
+        <label class="inline-check-row" id="spread-toggle-row">
+          <input type="checkbox" id="tx-spread-toggle" />
+          <span>📅 ကြိုတင်ဝယ်ယူခြင်း (ဥပမာ - ၃ လစာ / ၄ လစာ)</span>
+        </label>
+
+        <div class="spread-box" id="spread-box">
+          <input type="number" id="tx-spread-months" min="2" max="24" value="3" placeholder="လအရေအတွက် (ဥပမာ - ၃)" />
+          <div class="spread-preview" id="spread-preview">ယခုလမှစပြီး လအလိုက် ခွဲဝေသတ်မှတ်ပါမည်။</div>
+        </div>
+
       </div>
-      <button type="submit" class="submit-btn">မှတ်တမ်းတင်မည်</button>
+      <button type="submit" class="submit-btn">မှတ်တမ်းတင်မည်။</button>
     </form>
   </div>
 
@@ -1134,6 +1286,18 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="whats-new-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-icon info">✨</div>
+    <div class="modal-title" id="whats-new-title">✅ ဗားရှင်းအသစ်သို့ Update လုပ်ပြီးပါပြီ!</div>
+    <div class="modal-desc">ဤ Update တွင် ထပ်မံထည့်သွင်း / ပြင်ဆင်ထားသော အချက်များ</div>
+    <ul class="whats-new-list" id="whats-new-list"></ul>
+    <button type="button" class="modal-btn primary" id="whats-new-close-btn" style="width: 100%;">
+      သိပါပြီ
+    </button>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="edit-modal" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true">
     <div class="modal-title" style="margin-bottom: 14px;">မှတ်တမ်း ပြင်ဆင်ရန်</div>
@@ -1169,6 +1333,15 @@
 <script>
   const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const PROFIT_RECOVERY_MULTIPLIER = 1.3;
+  const APP_VERSION = 'v3.3';
+  const RELEASE_NOTES = {
+    'v3.4': [
+        ,
+    ],
+    'v3.3': [
+      '၃ လစာ၊ ၄ လစာ စသဖြင့် ကြိုဝယ်သော ထွက်ငွေများကိုပါ မှတ်တမ်းတင်နိုင်သည့်စနစ် ထပ်ထည့်ထားပါသည်။',
+    ]
+  };
 
   function roundToNiceMMK(amount) {
     if (amount <= 0) return 0;
@@ -1273,39 +1446,80 @@
     }
   }
 
+  function shiftMonthKey(monthKey, offsetMonths) {
+    const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
+    if (!match) return monthKey;
+    const totalMonths = Number(match[1]) * 12 + (Number(match[2]) - 1) + Number(offsetMonths);
+    const year = Math.floor(totalMonths / 12);
+    const monthIdx = ((totalMonths % 12) + 12) % 12;
+    return `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
+  }
+
+  function buildDateForMonthKey(monthKey, dayNum = null) {
+    const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
+    if (!match) return formatDisplayDate(new Date());
+    const year = Number(match[1]);
+    const mIdx = Number(match[2]) - 1;
+    const maxDay = new Date(year, mIdx + 1, 0).getDate();
+    const targetDay = dayNum ? Math.min(dayNum, maxDay) : 1;
+    return formatDisplayDate(new Date(year, mIdx, targetDay));
+  }
+
   class StudentWalletApp {
     constructor() {
       this.storageKey = 'student_wallet_pro_v1';
       this.budgetKey = 'student_wallet_budget_v1';
       this.budgetMetaKey = 'student_wallet_budget_meta_v1';
       this.reserveKey = 'student_wallet_reserve_v1';
+      this.sharedPoolKey = 'student_wallet_shared_pool_v1';
 
       this.transactions = this.load();
       this.budgetLimit = Number(localStorage.getItem(this.budgetKey)) || 150000;
       this.budgetMeta = JSON.parse(localStorage.getItem(this.budgetMetaKey) || 'null');
       this.reserveTarget = Math.max(0, Math.round(Number(localStorage.getItem(this.reserveKey)) || 0));
+      this.sharedPoolInitial = Math.max(0, Math.round(Number(localStorage.getItem(this.sharedPoolKey)) || 0));
       this.currentFilter = 'all';
       this.currentMonth = 'all';
       this.searchQuery = '';
     }
 
-    add(title, amount, type) {
+    add(title, amount, type, options = {}) {
+      const spreadMonths = type === 'expense' ? Math.min(24, Math.max(1, Math.round(Number(options.spreadMonths) || 1))) : 1;
+      const startMonthKey = options.startMonthKey || new Date().toISOString().slice(0, 7);
+
       const tx = type === 'income'
         ? new Income(title, amount)
         : new Expense(title, amount);
+
+      if (type === 'expense' && spreadMonths > 1) {
+        tx.spreadPlan = {
+          months: spreadMonths,
+          startMonthKey
+        };
+      }
+
       this.transactions.unshift(tx);
       this.save();
       this.render();
-      UIFeedback.showToast('စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။');
+
+      if (type === 'expense' && spreadMonths > 1) {
+        UIFeedback.showToast(`${spreadMonths} မှတ်တမ်းတင်ပြီးပါပြီ (လစဉ် Budget Limit ထဲ တစ်လချင်းစီ နှုတ်ပါမည်)။`);
+      } else {
+        UIFeedback.showToast('စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။');
+      }
     }
 
     update(id, { title, amount, date, type }) {
       const idx = this.transactions.findIndex(t => t.id === id);
       if (idx === -1) return false;
 
+      const existing = this.transactions[idx];
       const updatedTx = type === 'income'
         ? new Income(title, amount, date, id)
         : new Expense(title, amount, date, id);
+      if (existing.spreadPlan && type === 'expense') {
+        updatedTx.spreadPlan = existing.spreadPlan;
+      }
 
       this.transactions[idx] = updatedTx;
       this.save();
@@ -1360,7 +1574,7 @@
         localStorage.removeItem(this.budgetMetaKey);
       }
       this.render();
-      UIFeedback.showToast('ကန့်သတ်ချက် ပြင်ဆင်ပြီးပါပြီ။');
+      UIFeedback.showToast('Budget Limit ပြင်ဆင်ပြီးပါပြီ။');
       return true;
     }
 
@@ -1382,6 +1596,28 @@
         year -= 1;
       }
       return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    getBudgetExpenseForMonth(targetMonthKey, scopedList) {
+      let total = 0;
+      for (const t of this.transactions) {
+        if (!(t instanceof Expense)) continue;
+
+        if (t.spreadPlan && t.spreadPlan.months > 1) {
+          const monthsCount = Math.min(24, Math.max(2, Number(t.spreadPlan.months) || 2));
+          const startMK = t.spreadPlan.startMonthKey || getMonthKeyFromDate(t.date);
+          const endMK = shiftMonthKey(startMK, monthsCount - 1);
+
+          if (targetMonthKey >= startMK && targetMonthKey <= endMK) {
+            const baseShare = Math.floor(t.amount / monthsCount);
+            const remainder = t.amount - (baseShare * monthsCount);
+            total += baseShare + (targetMonthKey === startMK ? remainder : 0);
+          }
+        } else if (getMonthKeyFromDate(t.date) === targetMonthKey) {
+          total += t.amount;
+        }
+      }
+      return total;
     }
 
     getMonthExpense(monthKey) {
@@ -1485,18 +1721,21 @@
         title: t.title,
         amount: t.amount,
         date: t.date,
-        type: t.getType()
+        type: t.getType(),
+        spreadPlan: t.spreadPlan || null
       }));
       localStorage.setItem(this.storageKey, JSON.stringify(serialized));
     }
 
     load() {
       const raw = JSON.parse(localStorage.getItem(this.storageKey)) || [];
-      return raw.map(item =>
-        item.type === 'income'
+      return raw.map(item => {
+        const tx = item.type === 'income'
           ? new Income(item.title, item.amount, item.date)
-          : new Expense(item.title, item.amount, item.date)
-      );
+          : new Expense(item.title, item.amount, item.date);
+        if (item.spreadPlan) tx.spreadPlan = item.spreadPlan;
+        return tx;
+      });
     }
 
     exportJSON() {
@@ -1509,7 +1748,9 @@
           title: t.title,
           amount: t.amount,
           date: t.date,
-          type: t.getType()
+          type: t.getType(),
+          isShared: Boolean(t.isShared),
+          spreadPlan: t.spreadPlan || null
         }))
       }, null, 2);
 
@@ -1546,6 +1787,13 @@
           } else {
             this.reserveTarget = 0;
             localStorage.removeItem(this.reserveKey);
+          }
+          if (parsed.sharedPoolInitial !== undefined) {
+            this.sharedPoolInitial = Math.max(0, Math.round(Number(parsed.sharedPoolInitial) || 0));
+            localStorage.setItem(this.sharedPoolKey, String(this.sharedPoolInitial));
+          } else {
+            this.sharedPoolInitial = 0;
+            localStorage.removeItem(this.sharedPoolKey);
           }
           if (parsed.budgetMeta) {
             this.budgetMeta = parsed.budgetMeta;
@@ -1600,9 +1848,8 @@
       const reserveStatusEl = document.getElementById('reserve-status');
 
       const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
-      const profitTag = plan.isBoostedProfit ? ' (+30% တိုးရှာရန်)' : '';
       const limitLabel = reservePool > 0
-        ? `သုံးရန်: ${Transaction.formatMMK(baseSpendLimit)} (Limit ${Transaction.formatMMK(grossLimit)})`
+        ? `Limit: ${Transaction.formatMMK(baseSpendLimit)}`
         : `Limit: ${Transaction.formatMMK(baseSpendLimit)}`;
 
       document.getElementById('budget-text').textContent = `${scopePrefix}: ${Transaction.formatMMK(expense)} / ${limitLabel}`;
@@ -1632,7 +1879,7 @@
           reserveStatusEl.style.display = 'block';
           reserveStatusEl.style.whiteSpace = 'pre-line';
           reserveStatusEl.classList.add('safe');
-          reserveStatusEl.textContent = `${autoAdjustNote}💎 ချန်ထားသော စုငွေ ${Transaction.formatMMK(reservePool)} အပြည့်ကျန်နေသေးသည်။`;
+          reserveStatusEl.textContent = `${autoAdjustNote}💎 စုငွေ ${Transaction.formatMMK(reservePool)} အပြည့်ကျန်နေသေးသည်။`;
         } else {
           reserveStatusEl.style.display = 'none';
         }
@@ -1647,9 +1894,8 @@
         reserveStatusEl.style.display = 'block';
         reserveStatusEl.style.whiteSpace = 'pre-line';
         reserveStatusEl.classList.add('dipped');
-        reserveStatusEl.textContent = `${autoAdjustNote}⚡ စုဆောင်းထားသောငွေထဲမှ ${Transaction.formatMMK(usedFromReserve)} သုံးလိုက်ပါသည်။`;
+        reserveStatusEl.textContent = `${autoAdjustNote}⚡ စုထားသောငွေထဲမှ ${Transaction.formatMMK(usedFromReserve)} သုံးလိုက်ပါသည်။`;
       } else {
-
         const fromNextMonth = expense - totalAllowed;
 
         bar.classList.add('over');
@@ -1661,6 +1907,8 @@
         reserveStatusEl.classList.add('dipped');
         reserveStatusEl.textContent = `${autoAdjustNote}⚠️ စုငွေကုန်သွားပါသဖြင့် နောက်လထဲမှ ${Transaction.formatMMK(fromNextMonth)} စိုက်သုံးနေပါပြီ။\n(နောက်လတွင် Auto ပြန်နုတ်ပါမည်။)`;
       }
+
+
     }
 
     render() {
@@ -1679,7 +1927,11 @@
       document.getElementById('expense-display').textContent =
         '-' + Transaction.formatMMK(expense);
 
-      this.renderBudget(expense);
+      const budgetMonthKey = this.currentMonth === 'all'
+        ? new Date().toISOString().slice(0, 7)
+        : this.currentMonth;
+      const budgetExpense = this.getBudgetExpenseForMonth(budgetMonthKey, scopedList);
+      this.renderBudget(budgetExpense);
 
       const listEl = document.getElementById('tx-list');
       listEl.innerHTML = '';
@@ -1707,7 +1959,7 @@
             <div class="cat-icon ${t.getType()}">${isInc ? '↗' : '↘'}</div>
             <div class="tx-text">
               <div class="tx-title">${escapeHTML(t.title)}</div>
-              <div class="tx-meta">${typeLabel} • ${escapeHTML(t.date)}</div>
+              <div class="tx-meta">${typeLabel} • ${escapeHTML(t.date)}${t.spreadPlan && t.spreadPlan.months > 1 ? `<span class="tx-badge spread">${t.spreadPlan.months} လစာ</span>` : ''}</div>
             </div>
           </div>
           <div class="tx-right">
@@ -1893,6 +2145,29 @@
     if (e.target === confirmModal) closeConfirmModal();
   });
 
+  const whatsNewModal = document.getElementById('whats-new-modal');
+  const whatsNewList = document.getElementById('whats-new-list');
+  const whatsNewTitle = document.getElementById('whats-new-title');
+
+  function openWhatsNewModal(version) {
+    const notes = RELEASE_NOTES[version] || ['ဗားရှင်းအသစ်သို့ အောင်မြင်စွာ Update ပြုလုပ်ပြီးပါပြီ။'];
+    whatsNewTitle.textContent = `✅ ${version} သို့ Update လုပ်ပြီးပါပြီ!`;
+    whatsNewList.innerHTML = notes.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
+    whatsNewModal.classList.add('open');
+    whatsNewModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeWhatsNewModal() {
+    whatsNewModal.classList.remove('open');
+    whatsNewModal.setAttribute('aria-hidden', 'true');
+    localStorage.setItem('seen_release_notes_version', APP_VERSION);
+  }
+
+  document.getElementById('whats-new-close-btn').addEventListener('click', closeWhatsNewModal);
+  whatsNewModal.addEventListener('click', (e) => {
+    if (e.target === whatsNewModal) closeWhatsNewModal();
+  });
+
   const editModal = document.getElementById('edit-modal');
   let editingTxId = null;
   let editingTxType = 'expense';
@@ -1950,6 +2225,7 @@
     if (e.key === 'Escape') {
       if (backupModal.classList.contains('open')) closeBackupModal();
       if (confirmModal.classList.contains('open')) closeConfirmModal();
+      if (whatsNewModal.classList.contains('open')) closeWhatsNewModal();
       if (editModal.classList.contains('open')) closeEditModal();
     }
   });
@@ -1978,6 +2254,44 @@
     walletApp.setSearch(e.target.value);
   });
 
+  const spreadToggle = document.getElementById('tx-spread-toggle');
+  const spreadBox = document.getElementById('spread-box');
+  const spreadMonthsInput = document.getElementById('tx-spread-months');
+  const spreadPreviewEl = document.getElementById('spread-preview');
+  const spreadToggleRow = document.getElementById('spread-toggle-row');
+
+  function refreshSpreadPreview() {
+    const amt = Number(document.getElementById('tx-amount').value) || 0;
+    const mCount = Math.min(24, Math.max(2, Number(spreadMonthsInput.value) || 2));
+    const startMK = new Date().toISOString().slice(0, 7);
+    const endMK = shiftMonthKey(startMK, mCount - 1);
+    const perMonth = amt > 0 ? Math.round(amt / mCount) : 0;
+    spreadPreviewEl.textContent = `${mCount} လစာ (${formatMonthLabel(startMK)} - ${formatMonthLabel(endMK)}) • ၁ လလျှင် ~${Transaction.formatMMK(perMonth)}`;
+  }
+
+  spreadToggle.addEventListener('change', () => {
+    spreadBox.classList.toggle('active', spreadToggle.checked && selectedType === 'expense');
+    refreshSpreadPreview();
+  });
+  spreadMonthsInput.addEventListener('input', refreshSpreadPreview);
+  document.getElementById('tx-amount').addEventListener('input', refreshSpreadPreview);
+
+  function syncTypeVisibility() {
+    const isExp = selectedType === 'expense';
+    spreadToggleRow.style.display = isExp ? 'flex' : 'none';
+    if (!isExp) {
+      spreadToggle.checked = false;
+      spreadBox.classList.remove('active');
+    } else {
+      spreadBox.classList.toggle('active', spreadToggle.checked);
+    }
+  }
+  syncTypeVisibility();
+
+  document.querySelectorAll('.type-btn:not(.edit-type-btn)').forEach(btn => {
+    btn.addEventListener('click', syncTypeVisibility);
+  });
+
   document.getElementById('tx-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const titleInput = document.getElementById('tx-title');
@@ -1987,9 +2301,22 @@
     const amount = Number(amountInput.value);
     if (!title || amount <= 0) return;
 
-    walletApp.add(title, amount, selectedType);
+    const isExpense = selectedType === 'expense';
+    const spreadMonths = isExpense && spreadToggle.checked
+      ? Math.min(24, Math.max(2, Number(spreadMonthsInput.value) || 2))
+      : 1;
+    const startMonthKey = new Date().toISOString().slice(0, 7);
+
+    walletApp.add(title, amount, selectedType, {
+      spreadMonths,
+      startMonthKey
+    });
+
     titleInput.value = '';
     amountInput.value = '';
+    spreadToggle.checked = false;
+    spreadBox.classList.remove('active');
+    refreshSpreadPreview();
     titleInput.focus();
   });
 
@@ -2007,7 +2334,8 @@
 
   if (sessionStorage.getItem('sw_updated_flag') === '1') {
     sessionStorage.removeItem('sw_updated_flag');
-    UIFeedback.showToast('✅ ဗားရှင်းအသစ်သို့ Update လုပ်ပြီးပါပြီ။');
+    UIFeedback.showToast(`✅ ${APP_VERSION} သို့ Update လုပ်ပြီးပါပြီ။`);
+    openWhatsNewModal(APP_VERSION);
   }
 
   if ('serviceWorker' in navigator) {
