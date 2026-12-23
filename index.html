@@ -53,19 +53,19 @@
       transform: translateY(0) scale(1);
     }
 
-    .toast {
+    .toast-wrap {
       opacity: 0;
+      pointer-events: none;
       transform: translate(-50%, 16px);
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
-    .toast.show {
+    .toast-wrap.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translate(-50%, 0);
     }
 
-    .update-banner {
-      display: none;
-    }
+    .update-banner { display: none; }
     .update-banner.show {
       display: flex;
       animation: fadeSlide 0.22s ease-out;
@@ -76,19 +76,13 @@
       transform-origin: top center;
       animation: menuPop 0.16s ease-out;
     }
-    .select-wrap.open .custom-select-menu {
-      display: block;
-    }
-    .select-wrap.open .custom-select-arrow {
-      transform: rotate(180deg);
-    }
+    .select-wrap.open .custom-select-menu { display: block; }
+    .select-wrap.open .custom-select-arrow { transform: rotate(180deg); }
 
     .budget-editor,
     .budget-panel,
     .spread-box,
-    .limit-warning-banner {
-      display: none;
-    }
+    .limit-warning-banner { display: none; }
     .budget-editor.active,
     .budget-panel.active,
     .spread-box.active {
@@ -117,7 +111,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-  <div class="mx-auto w-full max-w-xl px-3.5 pt-4 pb-28 sm:px-5 sm:pb-12">
+  <div class="mx-auto w-full max-w-xl px-3.5 pt-4 pb-28 sm:px-5 sm:pb-24">
     <header class="mb-4 flex items-center justify-between gap-2.5">
       <div class="flex min-w-0 flex-wrap items-center gap-2">
         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-600 text-white shadow-md shadow-indigo-600/30" aria-hidden="true">
@@ -136,17 +130,21 @@
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Guide</span>
         </button>
         <button id="theme-toggle" type="button" title="Theme ပြောင်းရန်" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-95 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
-          <span id="theme-icon"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span id="theme-label">Light</span>
+          <span id="theme-icon"></span><span id="theme-label">Light</span>
         </button>
         <button id="installBtn" type="button" class="hidden min-h-[36px] items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-500 active:scale-95">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Install</span>
         </button>
       </div>
     </header>
+
     <section class="mb-4 rounded-3xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-600 p-5 text-white shadow-hero sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-medium text-indigo-200 sm:text-sm">လက်ရှိလက်ကျန်ငွေ (Available Balance)</span>
-        <span id="hero-scope-badge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-100">စုစုပေါင်း (All Time)</span>
+        <div class="flex items-center gap-1.5">
+          <span id="balance-status-badge" class="hidden rounded-full bg-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-100">Deficit</span>
+          <span id="hero-scope-badge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-100">စုစုပေါင်း (All Time)</span>
+        </div>
       </div>
       <div id="balance-display" class="mt-1.5 mb-4 break-words text-3xl font-bold tracking-tight transition-all duration-300 sm:text-4xl">0 MMK</div>
       <div class="grid grid-cols-2 gap-2.5">
@@ -168,149 +166,161 @@
     </section>
 
     <div id="tab-overview" class="tab-panel active space-y-4">
-      <section class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-      <div class="mb-2.5 flex items-center justify-between gap-2">
-        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Budget Limit</h2>
-        <button id="set-budget-btn" type="button" class="inline-flex min-h-[34px] shrink-0 items-center rounded-xl border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-indigo-600 transition hover:border-indigo-500 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-indigo-400">
-          Edit Limit
-        </button>
-      </div>
-
-      <div id="budget-editor" class="budget-editor my-3 flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
-        <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
-          <button type="button" data-budget-mode="direct" class="budget-mode-btn active min-h-[34px] rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white transition">Direct</button>
-          <button type="button" data-budget-mode="split" class="budget-mode-btn min-h-[34px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition dark:text-slate-400">Split Monthly</button>
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div class="mb-2.5 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Budget Limit</h2>
+            <p id="budget-scope-note" class="text-[11px] text-slate-400"></p>
+          </div>
+          <button id="set-budget-btn" type="button" class="inline-flex min-h-[34px] shrink-0 items-center rounded-xl border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-indigo-600 transition hover:border-indigo-500 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-indigo-400">
+            Edit Limit
+          </button>
         </div>
 
-        <div id="budget-panel-direct" class="budget-panel active flex-col gap-2">
-          <input type="number" id="budget-input" min="1" placeholder="စုစုပေါင်း Budget Limit (MMK)" class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-        </div>
+        <div id="budget-editor" class="budget-editor my-3 flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
+          <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+            <button type="button" data-budget-mode="direct" class="budget-mode-btn active min-h-[34px] rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white transition">Direct</button>
+            <button type="button" data-budget-mode="split" class="budget-mode-btn min-h-[34px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition dark:text-slate-400">Split Monthly</button>
+          </div>
 
-        <div id="budget-panel-split" class="budget-panel flex-col gap-2">
-          <input type="number" id="allowance-months-input" min="1" step="1" placeholder="လအရေအတွက် (ဥပမာ - ၃)" class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-          <div id="split-preview" class="rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-indigo-400">တစ်လစာ Budget Limit: 0 MMK</div>
-        </div>
+          <div id="budget-panel-direct" class="budget-panel active flex-col gap-2">
+            <input type="number" id="budget-input" min="1" placeholder="စုစုပေါင်း Budget Limit (MMK)" class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+          </div>
 
-        <div class="flex gap-2">
-          <button type="button" id="budget-save-btn" class="min-h-[38px] flex-1 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 active:scale-95">သိမ်းမည်</button>
-          <button type="button" id="budget-cancel-btn" class="min-h-[38px] flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">မလုပ်တော့ပါ</button>
-        </div>
-      </div>
+          <div id="budget-panel-split" class="budget-panel flex-col gap-2">
+            <input type="number" id="allowance-months-input" min="1" step="1" placeholder="လအရေအတွက် (ဥပမာ - ၃)" class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+            <div id="split-preview" class="rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-indigo-400">တစ်လစာ Budget Limit: 0 MMK</div>
+          </div>
 
-      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span id="budget-text">သုံးပြီး: 0 MMK / Limit: 150,000 MMK</span>
-        <span id="budget-percent" class="font-semibold text-slate-700 dark:text-slate-200">0%</span>
-      </div>
-      <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-        <div id="budget-bar" class="h-full w-0 rounded-full bg-indigo-500 transition-all duration-300"></div>
-      </div>
-      <div id="budget-remaining" class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">သုံးနိုင်သေးသည်: 150,000 MMK</div>
-
-      <div id="limit-warning-banner" role="alert" aria-live="polite" class="limit-warning-banner mt-3 items-center gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-300">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-500/20 text-rose-500"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
-        <span id="limit-warning-text">သုံးစွဲငွေသည် Budget Limit ထက် ကျော်လွန်နေပါပြီ။</span>
-      </div>
-    </section>
-      <section class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-      <div class="mb-2.5 flex items-center justify-between gap-2">
-        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Monthly Income / Expense</h2>
-        <span id="summary-ratio-label" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0%</span>
-      </div>
-      <div id="monthly-breakdown" class="space-y-2.5 text-xs"></div>
-    </section>
-    
-      <footer class="mt-6 flex flex-col items-center gap-1.5 border-t border-slate-200 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-      <div>© <span id="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
-      <div>
-        Telegram:
-        <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
-      </div>
-    </footer>
-    </div>
-
-    <div id="tab-add" class="tab-panel space-y-4">
-      <section class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-      <h2 class="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100">စာရင်းထည့်ရန်</h2>
-
-      <div class="mb-3 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-950">
-        <button type="button" data-type="expense" class="type-btn active expense min-h-[40px] rounded-lg bg-white text-xs font-semibold text-rose-600 shadow-sm transition dark:bg-slate-900 dark:text-rose-400">ထွက်ငွေ</button>
-        <button type="button" data-type="income" class="type-btn income min-h-[40px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ဝင်ငွေ</button>
-      </div>
-
-      <form id="tx-form" class="space-y-3">
-        <input type="text" id="tx-title" required placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး)" class="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
-        <input type="number" id="tx-amount" min="1" required placeholder="ငွေပမာဏ (MMK)" class="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
-
-        <div id="spread-control-group" class="flex flex-col gap-2">
-          <label id="spread-toggle-row" class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-transparent bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-200 hover:text-slate-900 dark:bg-slate-800/80 dark:text-slate-300">
-            <input type="checkbox" id="tx-spread-toggle" class="h-4 w-4 accent-indigo-600" />
-            <span>ကြိုဝယ်ယူခြင်း (ဥပမာ - ၃ လစာ)</span>
-          </label>
-
-          <div id="spread-box" class="spread-box flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950/70">
-            <div class="flex items-center gap-2">
-              <input type="number" id="tx-spread-months" min="2" max="24" value="3" placeholder="၃" class="min-h-[36px] w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">လစာ ကြိုဝယ်ထားသည်။</span>
-            </div>
-            <div id="spread-preview" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">ယခုလမှစပြီး လအလိုက် Limit ထဲမှနှုတ်ပါမည်။</div>
+          <div class="flex gap-2">
+            <button type="button" id="budget-save-btn" class="min-h-[38px] flex-1 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 active:scale-95">သိမ်းမည်</button>
+            <button type="button" id="budget-cancel-btn" class="min-h-[38px] flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">မလုပ်တော့ပါ</button>
           </div>
         </div>
 
-        <button type="submit" class="min-h-[42px] w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 active:scale-[0.99]">မှတ်တမ်းတင်မည်။</button>
-      </form>
-    </section>
-    
+        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span id="budget-text">သုံးပြီး: 0 MMK / Limit: 150,000 MMK</span>
+          <span id="budget-percent" class="font-semibold text-slate-700 dark:text-slate-200">0%</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+          <div id="budget-bar" class="h-full w-0 rounded-full bg-indigo-500 transition-all duration-300"></div>
+        </div>
+        <div id="budget-remaining" class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">သုံးနိုင်သေးသည်: 150,000 MMK</div>
+
+        <div id="limit-warning-banner" role="alert" aria-live="polite" class="limit-warning-banner mt-3 items-center gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-300">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-500/20 text-rose-500"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          <span id="limit-warning-text">သုံးစွဲငွေသည် Budget Limit ထက် ကျော်လွန်နေပါပြီ။</span>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div class="mb-2.5 flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Monthly Income / Expense</h2>
+          <span id="summary-ratio-label" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div id="monthly-breakdown" class="space-y-2.5 text-xs"></div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Expense Breakdown Summary</h2>
+          <span id="expense-summary-total" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 MMK</span>
+        </div>
+        <div id="expense-summary-breakdown" class="space-y-2.5 text-xs"></div>
+      </section>
+
       <footer class="mt-6 flex flex-col items-center gap-1.5 border-t border-slate-200 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-      <div>© <span id="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
-      <div>
-        Telegram:
-        <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
-      </div>
-    </footer>
+        <div>© <span class="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
+        <div>
+          Telegram:
+          <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="tab-add" class="tab-panel space-y-4">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <h2 class="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100">စာရင်းထည့်ရန်</h2>
+
+        <div class="mb-3 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-950">
+          <button type="button" data-type="expense" class="type-btn active expense min-h-[40px] rounded-lg bg-white text-xs font-semibold text-rose-600 shadow-sm transition dark:bg-slate-900 dark:text-rose-400">ထွက်ငွေ</button>
+          <button type="button" data-type="income" class="type-btn income min-h-[40px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ဝင်ငွေ</button>
+        </div>
+
+        <form id="tx-form" class="space-y-3">
+          <input type="text" id="tx-title" required placeholder="အကြောင်းအရာ (ဥပမာ - ကားခ၊ မုန့်ဖိုး)" class="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+          <input type="number" id="tx-amount" min="1" required placeholder="ငွေပမာဏ (MMK)" class="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+
+          <div id="spread-control-group" class="flex flex-col gap-2">
+            <label id="spread-toggle-row" class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-transparent bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-200 hover:text-slate-900 dark:bg-slate-800/80 dark:text-slate-300">
+              <input type="checkbox" id="tx-spread-toggle" class="h-4 w-4 accent-indigo-600" />
+              <span>ကြိုဝယ်ယူခြင်း (ဥပမာ - ၃ လစာ)</span>
+            </label>
+
+            <div id="spread-box" class="spread-box flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950/70">
+              <div class="flex items-center gap-2">
+                <input type="number" id="tx-spread-months" min="2" max="24" value="3" placeholder="၃" class="min-h-[36px] w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">လစာ ကြိုဝယ်ထားသည်။</span>
+              </div>
+              <div id="spread-preview" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">ယခုလမှစပြီး လအလိုက် Limit ထဲမှနှုတ်ပါမည်။</div>
+            </div>
+          </div>
+
+          <button type="submit" class="min-h-[42px] w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 active:scale-[0.99]">မှတ်တမ်းတင်မည်။</button>
+        </form>
+      </section>
+
+      <footer class="mt-6 flex flex-col items-center gap-1.5 border-t border-slate-200 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div>© <span class="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
+        <div>
+          Telegram:
+          <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
+        </div>
+      </footer>
     </div>
 
     <div id="tab-records" class="tab-panel space-y-3.5">
-      <section class="mb-3.5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900">
-      <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Transaction History</h2>
+      <section class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Transaction History</h2>
 
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[148px_1fr]">
-        <div id="month-select-wrap" class="select-wrap relative w-full">
-          <select id="month-select" class="month-select-native hidden" aria-hidden="true" tabindex="-1">
-            <option value="all">လအားလုံး</option>
-          </select>
-          <button type="button" id="month-custom-trigger" aria-haspopup="listbox" aria-expanded="false" class="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-            <span id="month-custom-label">လအားလုံး</span>
-            <span class="custom-select-arrow text-slate-400 transition-transform duration-200">▾</span>
-          </button>
-          <div id="month-custom-menu" role="listbox" class="custom-select-menu absolute left-0 top-[calc(100%+6px)] z-50 max-h-56 min-w-[175px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900"></div>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-[148px_1fr]">
+          <div id="month-select-wrap" class="select-wrap relative w-full">
+            <select id="month-select" class="month-select-native hidden" aria-hidden="true" tabindex="-1">
+              <option value="all">လအားလုံး</option>
+            </select>
+            <button type="button" id="month-custom-trigger" aria-haspopup="listbox" aria-expanded="false" class="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <span id="month-custom-label">လအားလုံး</span>
+              <span class="custom-select-arrow text-slate-400 transition-transform duration-200">▾</span>
+            </button>
+            <div id="month-custom-menu" role="listbox" class="custom-select-menu absolute left-0 top-[calc(100%+6px)] z-50 max-h-56 min-w-[175px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-950">
+            <button type="button" data-filter="all" class="filter-btn active min-h-[32px] rounded-lg bg-white text-xs font-semibold text-indigo-600 shadow-sm transition dark:bg-slate-900 dark:text-indigo-400">အားလုံး</button>
+            <button type="button" data-filter="income" class="filter-btn min-h-[32px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ဝင်ငွေ</button>
+            <button type="button" data-filter="expense" class="filter-btn min-h-[32px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ထွက်ငွေ</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-950">
-          <button type="button" data-filter="all" class="filter-btn active min-h-[32px] rounded-lg bg-white text-xs font-semibold text-indigo-600 shadow-sm transition dark:bg-slate-900 dark:text-indigo-400">အားလုံး</button>
-          <button type="button" data-filter="income" class="filter-btn min-h-[32px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ဝင်ငွေ</button>
-          <button type="button" data-filter="expense" class="filter-btn min-h-[32px] rounded-lg text-xs font-semibold text-slate-500 transition dark:text-slate-400">ထွက်ငွေ</button>
-        </div>
-      </div>
+        <div class="relative"><svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="မှတ်တမ်းထဲမှ ရှာဖွေရန်..." class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-slate-100 py-2 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" /></div>
+      </section>
 
-      <div class="relative"><svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="မှတ်တမ်းထဲမှ ရှာဖွေရန်..." class="min-h-[40px] w-full rounded-xl border border-slate-200 bg-slate-100 py-2 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" /></div>
-    </section>
       <ul id="tx-list" class="flex flex-col gap-2.5"></ul>
-      <div class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center">
-      <button type="button" id="export-btn" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Export Backup</span></button>
-      <button type="button" id="import-trigger" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span>Import Backup</span></button>
-      <input type="file" id="import-file" accept=".json" hidden />
-      <button type="button" id="clear-all-btn" class="col-span-2 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-rose-500 hover:bg-rose-500/10 hover:text-rose-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-rose-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg><span>Clear All</span></button>
-    </div>
 
-    
-    
-    <footer class="mt-6 flex flex-col items-center gap-1.5 border-t border-slate-200 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-      <div>© <span id="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
-      <div>
-        Telegram:
-        <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
+      <div class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center">
+        <button type="button" id="export-btn" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Export Backup</span></button>
+        <button type="button" id="import-trigger" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span>Import Backup</span></button>
+        <input type="file" id="import-file" accept=".json" hidden />
+        <button type="button" id="clear-all-btn" class="col-span-2 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-rose-500 hover:bg-rose-500/10 hover:text-rose-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-rose-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg><span>Clear All</span></button>
       </div>
-    </footer>
+
+      <footer class="mt-6 flex flex-col items-center gap-1.5 border-t border-slate-200 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div>© <span class="copyright-year"></span> Min Thiha Tun. All rights reserved.</div>
+        <div>
+          Telegram:
+          <a href="https://t.me/Tenebris_Vane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>@Tenebris_Vane</span></a>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -326,7 +336,7 @@
       </button>
       <button type="button" data-tab="records" class="bottom-tab-btn relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-        <span class="inline-flex items-center gap-1">Records <span id="records-count-badge" class="rounded-full bg-slate-200 px-1.5 py-0.2 text-[9px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">0</span></span>
+        <span class="inline-flex items-center gap-1">Records <span id="records-count-badge" class="rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">0</span></span>
       </button>
     </div>
   </nav>
@@ -339,11 +349,12 @@
     </div>
   </div>
 
-  <div id="onboarding-modal" aria-hidden="true" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
+  <!-- Modals -->
+  <div id="onboarding-modal" aria-hidden="true" aria-labelledby="onboarding-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400" id="onboarding-icon"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
       <div id="onboarding-title" class="text-base font-bold text-slate-900 dark:text-slate-100">My Wallet မှ ကြိုဆိုပါတယ်</div>
-      <div id="onboarding-desc" class="mt-2 min-h-[54px] text-xs leading-relaxed text-slate-500 dark:text-slate-400">ဝင်ငွေ/ထွက်ငွေ မှတ်တမ်းတင်ပြီး လစဉ် Budget Limit ကို လွယ်ကူစွာ စီမံခန့်ခွဲနိုင်ပါသည်။</div>
+      <div id="onboarding-desc" class="mt-2 min-h-[54px] text-xs leading-relaxed text-slate-500 dark:text-slate-400"></div>
       <div class="my-4 flex justify-center gap-1.5" id="onboarding-dots">
         <span class="h-2 w-5 rounded-full bg-indigo-600 transition-all"></span>
         <span class="h-2 w-2 rounded-full bg-slate-300 transition-all dark:bg-slate-700"></span>
@@ -356,10 +367,10 @@
     </div>
   </div>
 
-  <div id="backup-modal" aria-hidden="true" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+  <div id="backup-modal" aria-hidden="true" aria-labelledby="backup-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-      <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></div>
-      <div class="text-base font-bold">Backup ဖိုင် သိမ်းမှာလား?</div>
+      <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></div>
+      <div id="backup-title" class="text-base font-bold">Backup ဖိုင် သိမ်းမှာလား?</div>
       <div class="mt-1.5 mb-5 text-xs text-slate-500 dark:text-slate-400">လက်ရှိ မှတ်တမ်းများကို JSON ဖိုင်အဖြစ် ဖုန်းထဲ သိမ်းဆည်းပါမည်။</div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" id="backup-cancel-btn" class="min-h-[42px] rounded-xl bg-slate-100 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">မလုပ်တော့ပါ</button>
@@ -368,10 +379,23 @@
     </div>
   </div>
 
-  <div id="confirm-modal" aria-hidden="true" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+  <div id="import-mode-modal" aria-hidden="true" aria-labelledby="import-mode-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-      <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></div>
-      <div class="text-base font-bold">မှတ်တမ်းအားလုံးကို ဖျက်မှာလား?</div>
+      <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></div>
+      <div id="import-mode-title" class="text-base font-bold">Backup ပြန်သွင်းနည်း ရွေးပါ</div>
+      <div id="import-mode-desc" class="mt-1.5 mb-5 text-xs text-slate-500 dark:text-slate-400">ရှိပြီးသား မှတ်တမ်းများနှင့် ပေါင်းမလား (Merge) သို့မဟုတ် အစားထိုးမလား (Replace All)?</div>
+      <div class="flex flex-col gap-2">
+        <button type="button" id="import-merge-btn" class="min-h-[42px] rounded-xl bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-500">Merge (Duplicate ကျော်မည်)</button>
+        <button type="button" id="import-replace-btn" class="min-h-[42px] rounded-xl bg-rose-600 text-xs font-semibold text-white hover:bg-rose-500">Replace All (အစားထိုးမည်)</button>
+        <button type="button" id="import-cancel-btn" class="min-h-[40px] rounded-xl bg-slate-100 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">မလုပ်တော့ပါ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-modal" aria-hidden="true" aria-labelledby="confirm-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-500"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></div>
+      <div id="confirm-title" class="text-base font-bold">မှတ်တမ်းအားလုံးကို ဖျက်မှာလား?</div>
       <div class="mt-1.5 mb-5 text-xs text-slate-500 dark:text-slate-400">သိမ်းဆည်းထားသော ဝင်ငွေ/ထွက်ငွေ စာရင်းအားလုံး အပြီးတိုင် ပျက်သွားပါလိမ့်မည်။</div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" id="modal-cancel-btn" class="min-h-[42px] rounded-xl bg-slate-100 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">မလုပ်တော့ပါ</button>
@@ -380,19 +404,18 @@
     </div>
   </div>
 
-  <div id="whats-new-modal" aria-hidden="true" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+  <div id="whats-new-modal" aria-hidden="true" aria-labelledby="whats-new-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
-      <div id="whats-new-title" class="text-base font-bold">✅ ဗားရှင်းအသစ်သို့ Update လုပ်ပြီးပါပြီ!</div>
-      <div class="mt-1 mb-3 text-xs text-slate-500 dark:text-slate-400">ဤ Update တွင်ပြင်ဆင်ထားသော အချက်များ</div>
-      <ul id="whats-new-list" class="mb-5 list-disc space-y-1.5 pl-5 text-left text-xs leading-relaxed text-slate-700 dark:text-slate-300"></ul>
+      <div id="whats-new-title" class="text-base font-bold">✅ v5.5 သို့ Update လုပ်ပြီးပါပြီ!</div>
+      <ul id="whats-new-list" class="my-4 list-disc space-y-1.5 pl-5 text-left text-xs leading-relaxed text-slate-700 dark:text-slate-300"></ul>
       <button type="button" id="whats-new-close-btn" class="min-h-[42px] w-full rounded-xl bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-500">သိပါပြီ</button>
     </div>
   </div>
 
-  <div id="edit-modal" aria-hidden="true" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+  <div id="edit-modal" aria-hidden="true" aria-labelledby="edit-modal-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-      <div class="mb-4 text-base font-bold">မှတ်တမ်း ပြင်ဆင်ရန်</div>
+      <div id="edit-modal-title" class="mb-4 text-base font-bold">မှတ်တမ်း ပြင်ဆင်ရန်</div>
       <form id="edit-tx-form">
         <div class="mb-4 space-y-3 text-left">
           <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-950">
@@ -430,13 +453,17 @@
     </div>
   </div>
 
-  <div id="toast" role="status" aria-live="polite" class="toast pointer-events-none fixed bottom-5 left-1/2 z-[1100] max-w-[calc(100vw-32px)] overflow-hidden text-ellipsis whitespace-nowrap rounded-full bg-slate-800 px-4 py-2.5 text-xs font-medium text-white shadow-2xl dark:bg-slate-100 dark:text-slate-900"></div>
+  <!-- Toast with Undo -->
+  <div id="toast-wrap" role="status" aria-live="polite" class="toast-wrap fixed bottom-20 sm:bottom-6 left-1/2 z-[1100] flex max-w-[calc(100vw-32px)] items-center gap-3 rounded-full bg-slate-800 px-4 py-2 text-xs font-medium text-white shadow-2xl dark:bg-slate-100 dark:text-slate-900">
+    <span id="toast-text" class="truncate"></span>
+    <button type="button" id="toast-undo-btn" class="hidden shrink-0 rounded-full bg-indigo-500 px-2.5 py-0.5 text-[11px] font-bold text-white hover:bg-indigo-400">Undo</button>
+  </div>
 
   <script>
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const APP_VERSION = 'v5.1';
+    const APP_VERSION = 'v5.5';
     const RELEASE_NOTES = {
-      'v5.1': [
+      'v5.5': [
         'ပိုမိုကောင်းမွန်သည့် Ui နှင့် Features အသစ်များကို အသုံးပြုရလွယ်ကူစေရန်ထည့်သွင်းပေးထားပါသည်။'
       ]
     };
@@ -471,7 +498,6 @@
     function parseDateToISO(dateStr) {
       if (!dateStr) return new Date().toISOString().slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
-
       const parts = dateStr.trim().split(/\s+/);
       if (parts.length === 3) {
         const day = String(parts[0]).padStart(2, '0');
@@ -481,7 +507,6 @@
           return `${year}-${String(mIdx + 1).padStart(2, '0')}-${day}`;
         }
       }
-
       const parsed = new Date(dateStr);
       return !isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
     }
@@ -492,16 +517,12 @@
       return `${match[3]} ${MONTH_NAMES[Number(match[2]) - 1] || 'Jan'} ${match[1]}`;
     }
 
-    function getMonthKeyFromDate(dateStr) {
-      return parseDateToISO(dateStr).slice(0, 7);
-    }
-
+    function getMonthKeyFromDate(dateStr) { return parseDateToISO(dateStr).slice(0, 7); }
     function formatMonthLabel(monthKey) {
       const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
       if (!match) return monthKey;
       return `${MONTH_NAMES[Number(match[2]) - 1] || match[2]} ${match[1]}`;
     }
-
     function shiftMonthKey(monthKey, offsetMonths) {
       const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
       if (!match) return monthKey;
@@ -510,10 +531,7 @@
       const monthIdx = ((totalMonths % 12) + 12) % 12;
       return `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
     }
-
-    function getPreviousMonthKey(monthKey) {
-      return shiftMonthKey(monthKey, -1);
-    }
+    function getPreviousMonthKey(monthKey) { return shiftMonthKey(monthKey, -1); }
 
     class Transaction {
       constructor(title, amount, date = null, id = null) {
@@ -533,23 +551,40 @@
 
     class UIFeedback {
       static toastTimer = null;
-      static showToast(message) {
-        const toastEl = document.getElementById('toast');
-        if (!toastEl) return;
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
+      static undoCallback = null;
+      static showToast(message, undoFn = null) {
+        const wrap = document.getElementById('toast-wrap');
+        const textEl = document.getElementById('toast-text');
+        const undoBtn = document.getElementById('toast-undo-btn');
+        if (!wrap || !textEl) return;
+        textEl.textContent = message;
+        this.undoCallback = undoFn;
+        if (undoBtn) undoBtn.classList.toggle('hidden', typeof undoFn !== 'function');
+        wrap.classList.add('show');
         clearTimeout(this.toastTimer);
-        this.toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3500);
+        this.toastTimer = setTimeout(() => {
+          wrap.classList.remove('show');
+          this.undoCallback = null;
+        }, undoFn ? 5000 : 3200);
       }
     }
+
+    document.getElementById('toast-undo-btn')?.addEventListener('click', () => {
+      if (typeof UIFeedback.undoCallback === 'function') {
+        const fn = UIFeedback.undoCallback;
+        UIFeedback.undoCallback = null;
+        document.getElementById('toast-wrap')?.classList.remove('show');
+        fn();
+      }
+    });
 
     class StudentWalletApp {
       constructor() {
         this.storageKey = 'student_wallet_pro_v1';
         this.budgetKey = 'student_wallet_budget_v1';
         this.budgetMetaKey = 'student_wallet_budget_meta_v1';
-
         localStorage.removeItem('student_wallet_reserve_v1');
+
         this.transactions = this.load();
         const rawBudget = Number(localStorage.getItem(this.budgetKey));
         this.budgetLimit = isPositiveFiniteAmount(rawBudget) ? Math.round(rawBudget) : 150000;
@@ -558,15 +593,14 @@
         this.currentMonth = 'all';
         this.searchQuery = '';
         this._lastOverWarnKey = null;
+        this.pendingImportData = null;
       }
 
       loadBudgetMeta() {
         try {
           const parsed = JSON.parse(localStorage.getItem(this.budgetMetaKey) || 'null');
           return parsed && typeof parsed === 'object' ? parsed : null;
-        } catch {
-          return null;
-        }
+        } catch { return null; }
       }
 
       add(title, amount, type, options = {}) {
@@ -580,28 +614,19 @@
         this.transactions.unshift(tx);
         this.save();
         this.render();
-        UIFeedback.showToast(
-          type === 'expense' && spreadMonths > 1
-            ? `${spreadMonths} လစာ မှတ်တမ်းတင်ပြီးပါပြီ။`
-            : 'စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။'
-        );
+        UIFeedback.showToast(type === 'expense' && spreadMonths > 1 ? `${spreadMonths} လစာ မှတ်တမ်းတင်ပြီးပါပြီ။` : 'စာရင်းမှတ်တမ်းတင်ပြီးပါပြီ။');
       }
 
       update(id, { title, amount, date, type, spreadPlan = null }) {
         if (!isPositiveFiniteAmount(amount)) return false;
         const idx = this.transactions.findIndex(t => t.id === id);
         if (idx === -1) return false;
-        const existing = this.transactions[idx];
         const updatedTx = type === 'income' ? new Income(title, amount, date, id) : new Expense(title, amount, date, id);
-        if (type === 'expense') {
-          if (spreadPlan && normalizeSpreadMonths(spreadPlan.months) > 1) {
-            updatedTx.spreadPlan = {
-              months: normalizeSpreadMonths(spreadPlan.months),
-              startMonthKey: spreadPlan.startMonthKey || getMonthKeyFromDate(date)
-            };
-          } else if (existing.spreadPlan && spreadPlan === undefined) {
-            updatedTx.spreadPlan = existing.spreadPlan;
-          }
+        if (type === 'expense' && spreadPlan && normalizeSpreadMonths(spreadPlan.months) > 1) {
+          updatedTx.spreadPlan = {
+            months: normalizeSpreadMonths(spreadPlan.months),
+            startMonthKey: spreadPlan.startMonthKey || getMonthKeyFromDate(date)
+          };
         }
         this.transactions[idx] = updatedTx;
         this.save();
@@ -611,10 +636,18 @@
       }
 
       remove(id) {
-        this.transactions = this.transactions.filter(t => t.id !== id);
+        const idx = this.transactions.findIndex(t => t.id === id);
+        if (idx === -1) return;
+        const deletedTx = this.transactions[idx];
+        this.transactions.splice(idx, 1);
         this.save();
         this.render();
-        UIFeedback.showToast('မှတ်တမ်းတစ်ခု ဖျက်လိုက်ပါပြီ။');
+        UIFeedback.showToast('မှတ်တမ်း ဖျက်လိုက်ပါပြီ။', () => {
+          this.transactions.splice(Math.min(idx, this.transactions.length), 0, deletedTx);
+          this.save();
+          this.render();
+          UIFeedback.showToast('ပြန်ထည့်ပြီးပါပြီ။');
+        });
       }
 
       executeClearAll() {
@@ -629,23 +662,15 @@
       setMonth(monthKey) { this.currentMonth = monthKey; this.render(); }
       setSearch(query) { this.searchQuery = query.trim().toLowerCase(); this.render(); }
 
-      getTotalIncome() {
-        return this.transactions.reduce((sum, t) => t instanceof Income ? sum + t.amount : sum, 0);
-      }
-
+      getTotalIncome() { return this.transactions.reduce((sum, t) => t instanceof Income ? sum + t.amount : sum, 0); }
       getMonthIncome(monthKey) {
         return this.transactions.reduce((sum, t) => (t instanceof Income && getMonthKeyFromDate(t.date) === monthKey) ? sum + t.amount : sum, 0);
       }
-
       getAvailableCashForMonth(targetMonthKey) {
-        const prevKey = getPreviousMonthKey(targetMonthKey);
-        const prevInc = this.getMonthIncome(prevKey);
+        const prevInc = this.getMonthIncome(getPreviousMonthKey(targetMonthKey));
         const curInc = this.getMonthIncome(targetMonthKey);
-        if (curInc > 0) return curInc;
-        if (prevInc > 0) return prevInc;
-        return this.getTotalIncome();
+        return curInc > 0 ? curInc : (prevInc > 0 ? prevInc : this.getTotalIncome());
       }
-
       getAvailableIncomeForBudget(targetMonthKey = null) {
         if (targetMonthKey && targetMonthKey !== 'all') {
           const mInc = this.getMonthIncome(targetMonthKey);
@@ -654,13 +679,9 @@
         return this.getTotalIncome();
       }
 
-      getMaxAllowedBudgetLimit(targetMonthKey = null) {
-        return this.getAvailableIncomeForBudget(targetMonthKey);
-      }
-
       setBudget(newLimit, meta = null, targetMonthKey = null) {
         if (!isPositiveFiniteAmount(newLimit)) return false;
-        const availableIncome = this.getMaxAllowedBudgetLimit(targetMonthKey);
+        const availableIncome = this.getAvailableIncomeForBudget(targetMonthKey);
         if (availableIncome <= 0) {
           UIFeedback.showToast('ဝင်ငွေ မရှိသေးသဖြင့် Budget Limit သတ်မှတ်၍ မရပါ။');
           return false;
@@ -681,8 +702,7 @@
       }
 
       getAvailableMonths() {
-        const set = new Set(this.transactions.map(t => getMonthKeyFromDate(t.date)));
-        return Array.from(set).sort().reverse();
+        return Array.from(new Set(this.transactions.map(t => getMonthKeyFromDate(t.date)))).sort().reverse();
       }
 
       getBudgetExpenseForMonth(targetMonthKey) {
@@ -721,11 +741,7 @@
 
       save() {
         const serialized = this.transactions.map(t => ({
-          id: t.id,
-          title: t.title,
-          amount: t.amount,
-          date: t.date,
-          type: t.getType(),
+          id: t.id, title: t.title, amount: t.amount, date: t.date, type: t.getType(),
           spreadPlan: t.spreadPlan && normalizeSpreadMonths(t.spreadPlan.months) > 1
             ? { months: normalizeSpreadMonths(t.spreadPlan.months), startMonthKey: t.spreadPlan.startMonthKey || getMonthKeyFromDate(t.date) }
             : null
@@ -733,27 +749,29 @@
         localStorage.setItem(this.storageKey, JSON.stringify(serialized));
       }
 
+      deserializeList(list) {
+        return list
+          .filter(item => item && isPositiveFiniteAmount(item.amount))
+          .map(item => {
+            const isInc = item.type === 'income';
+            const tx = isInc
+              ? new Income(item.title || 'Untitled', item.amount, item.date, item.id)
+              : new Expense(item.title || 'Untitled', item.amount, item.date, item.id);
+            if (!isInc && item.spreadPlan && normalizeSpreadMonths(item.spreadPlan.months) > 1) {
+              tx.spreadPlan = {
+                months: normalizeSpreadMonths(item.spreadPlan.months),
+                startMonthKey: item.spreadPlan.startMonthKey || getMonthKeyFromDate(item.date)
+              };
+            }
+            return tx;
+          });
+      }
+
       load() {
         try {
           const raw = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
-          if (!Array.isArray(raw)) return [];
-          return raw
-            .filter(item => item && isPositiveFiniteAmount(item.amount))
-            .map(item => {
-              const tx = item.type === 'income'
-                ? new Income(item.title || 'Untitled', item.amount, item.date, item.id)
-                : new Expense(item.title || 'Untitled', item.amount, item.date, item.id);
-              if (item.spreadPlan && normalizeSpreadMonths(item.spreadPlan.months) > 1) {
-                tx.spreadPlan = {
-                  months: normalizeSpreadMonths(item.spreadPlan.months),
-                  startMonthKey: item.spreadPlan.startMonthKey || getMonthKeyFromDate(item.date)
-                };
-              }
-              return tx;
-            });
-        } catch {
-          return [];
-        }
+          return Array.isArray(raw) ? this.deserializeList(raw) : [];
+        } catch { return []; }
       }
 
       exportJSON() {
@@ -763,7 +781,8 @@
           budgetLimit: this.budgetLimit,
           budgetMeta: this.budgetMeta,
           transactions: this.transactions.map(t => ({
-            id: t.id, title: t.title, amount: t.amount, date: t.date, type: t.getType(), spreadPlan: t.spreadPlan || null
+            id: t.id, title: t.title, amount: t.amount, date: t.date, type: t.getType(),
+            spreadPlan: t.spreadPlan || null
           }))
         }, null, 2);
         const blob = new Blob([dataStr], { type: 'application/json' });
@@ -776,47 +795,53 @@
         UIFeedback.showToast('Backup ဖိုင်သိမ်းပြီးပါပြီ။');
       }
 
-      importJSON(file) {
+      prepareImportJSON(file) {
         const reader = new FileReader();
         reader.onload = (e) => {
           try {
             const parsed = JSON.parse(e.target.result);
             const list = Array.isArray(parsed) ? parsed : parsed?.transactions;
             if (!Array.isArray(list)) throw new Error('Invalid format');
-            if (parsed && !Array.isArray(parsed) && parsed.version && typeof parsed.version !== 'string') {
-              throw new Error('Invalid version');
-            }
-            this.transactions = list
-              .filter(item => item && isPositiveFiniteAmount(item.amount))
-              .map(item => {
-                const tx = item.type === 'income'
-                  ? new Income(item.title || 'Untitled', item.amount, item.date, item.id)
-                  : new Expense(item.title || 'Untitled', item.amount, item.date, item.id);
-                if (item.spreadPlan && normalizeSpreadMonths(item.spreadPlan.months) > 1) {
-                  tx.spreadPlan = {
-                    months: normalizeSpreadMonths(item.spreadPlan.months),
-                    startMonthKey: item.spreadPlan.startMonthKey || getMonthKeyFromDate(item.date)
-                  };
-                }
-                return tx;
-              });
-            if (parsed && isPositiveFiniteAmount(parsed.budgetLimit)) {
-              this.budgetLimit = Math.round(Number(parsed.budgetLimit));
-              localStorage.setItem(this.budgetKey, String(this.budgetLimit));
-            }
-            this.budgetMeta = parsed && typeof parsed.budgetMeta === 'object' ? parsed.budgetMeta : null;
-            if (this.budgetMeta) localStorage.setItem(this.budgetMetaKey, JSON.stringify(this.budgetMeta));
-            else localStorage.removeItem(this.budgetMetaKey);
-            this.currentMonth = 'all';
-            this.save();
-            this.render();
-            const verNote = parsed?.version ? ` (${parsed.version})` : '';
-            UIFeedback.showToast(`Backup${verNote} ပြန်သွင်းပြီးပါပြီ။`);
+            this.pendingImportData = {
+              items: this.deserializeList(list),
+              budgetLimit: parsed?.budgetLimit,
+              budgetMeta: parsed?.budgetMeta,
+              version: parsed?.version || ''
+            };
+            document.getElementById('import-mode-desc').textContent =
+              `${this.pendingImportData.items.length} ခု တွေ့ရှိပါသည်။ Merge လုပ်မလား (Replace All) လုပ်မလား?`;
+            toggleModal(document.getElementById('import-mode-modal'), true);
           } catch {
             UIFeedback.showToast('ဖိုင်ပုံစံ မမှန်ကန်ပါ!');
           }
         };
         reader.readAsText(file);
+      }
+
+      applyImport(mode = 'merge') {
+        if (!this.pendingImportData) return;
+        const { items, budgetLimit, budgetMeta, version } = this.pendingImportData;
+        if (mode === 'replace') {
+          this.transactions = items;
+        } else {
+          const existingIds = new Set(this.transactions.map(t => t.id));
+          const uniqueNew = items.filter(t => !existingIds.has(t.id));
+          this.transactions = [...uniqueNew, ...this.transactions];
+        }
+        if (isPositiveFiniteAmount(budgetLimit)) {
+          this.budgetLimit = Math.round(Number(budgetLimit));
+          localStorage.setItem(this.budgetKey, String(this.budgetLimit));
+        }
+        if (budgetMeta && typeof budgetMeta === 'object') {
+          this.budgetMeta = budgetMeta;
+          localStorage.setItem(this.budgetMetaKey, JSON.stringify(budgetMeta));
+        }
+        this.currentMonth = 'all';
+        this.pendingImportData = null;
+        this.save();
+        this.render();
+        const verNote = version ? ` (${version})` : '';
+        UIFeedback.showToast(`${mode === 'merge' ? 'Merge' : 'Replace'}${verNote} ပြီးပါပြီ။`);
       }
 
       renderMonthOptions() {
@@ -842,8 +867,6 @@
         const ratio = income > 0 ? Math.round((expense / income) * 100) : 0;
         ratioEl.textContent = `ထွက်ငွေ အချိုး ${ratio}%`;
         const maxVal = Math.max(income, expense, 1);
-        const incPct = Math.min(100, Math.round((income / maxVal) * 100));
-        const expPct = Math.min(100, Math.round((expense / maxVal) * 100));
         box.innerHTML = `
           <div>
             <div class="mb-1 flex justify-between text-slate-600 dark:text-slate-300">
@@ -851,7 +874,7 @@
               <span class="font-semibold text-emerald-600 dark:text-emerald-400">${Transaction.formatMMK(income)}</span>
             </div>
             <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${incPct}%"></div>
+              <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${Math.min(100, Math.round((income / maxVal) * 100))}%"></div>
             </div>
           </div>
           <div>
@@ -860,25 +883,67 @@
               <span class="font-semibold text-rose-600 dark:text-rose-400">${Transaction.formatMMK(expense)}</span>
             </div>
             <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div class="h-full rounded-full bg-rose-500 transition-all duration-300" style="width:${expPct}%"></div>
+              <div class="h-full rounded-full bg-rose-500 transition-all duration-300" style="width:${Math.min(100, Math.round((expense / maxVal) * 100))}%"></div>
             </div>
           </div>
         `;
       }
 
-      renderBudget(expense, limit) {
-        const activeMonthKey = this.currentMonth === 'all' ? new Date().toISOString().slice(0, 7) : this.currentMonth;
+      renderExpenseSummary(scopedList) {
+        const box = document.getElementById('expense-summary-breakdown');
+        const totalEl = document.getElementById('expense-summary-total');
+        if (!box || !totalEl) return;
+        let normalExp = 0;
+        let spreadExp = 0;
+        for (const t of scopedList) {
+          if (!(t instanceof Expense)) continue;
+          if (t.spreadPlan && normalizeSpreadMonths(t.spreadPlan.months) > 1) spreadExp += t.amount;
+          else normalExp += t.amount;
+        }
+        const totalExp = normalExp + spreadExp;
+        totalEl.textContent = Transaction.formatMMK(totalExp);
+        if (totalExp <= 0) {
+          box.innerHTML = `<div class="rounded-xl border border-dashed border-slate-200 py-4 text-center text-slate-400 dark:border-slate-800">ထွက်ငွေ မှတ်တမ်း မရှိသေးပါ။</div>`;
+          return;
+        }
+        const rows = [
+          { label: 'ပုံမှန်ထွက်ငွေ (Normal)', amt: normalExp, color: 'bg-rose-500' },
+          { label: 'ကြိုဝယ်ထွက်ငွေ (Spread Plan)', amt: spreadExp, color: 'bg-indigo-500' }
+        ].filter(r => r.amt > 0);
+        box.innerHTML = rows.map(r => {
+          const pct = Math.round((r.amt / totalExp) * 100);
+          return `
+            <div>
+              <div class="mb-1 flex items-center justify-between text-slate-700 dark:text-slate-300">
+                <span class="font-medium">${escapeHTML(r.label)} <span class="text-slate-400">(${pct}%)</span></span>
+                <span class="font-semibold">${Transaction.formatMMK(r.amt)}</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div class="h-full rounded-full ${r.color} transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderBudget(expense, limit, budgetMonthKey) {
         const safeLimit = Math.max(1, limit);
         const rawPct = Math.round((expense / safeLimit) * 100);
         const pct = Math.min(100, rawPct);
+
+        const noteEl = document.getElementById('budget-scope-note');
+        if (noteEl) {
+          noteEl.textContent = this.currentMonth === 'all'
+            ? `လက်ရှိလ (${formatMonthLabel(budgetMonthKey)}) Budget Limit ဖြင့် တွက်ချက်ထားသည်`
+            : `${formatMonthLabel(budgetMonthKey)} Budget Limit`;
+        }
 
         const bar = document.getElementById('budget-bar');
         const remainingEl = document.getElementById('budget-remaining');
         const bannerEl = document.getElementById('limit-warning-banner');
         const bannerTextEl = document.getElementById('limit-warning-text');
 
-        const scopePrefix = this.currentMonth === 'all' ? 'သုံးပြီး' : `${formatMonthLabel(this.currentMonth)} သုံးပြီး`;
-        document.getElementById('budget-text').textContent = `${scopePrefix}: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(safeLimit)}`;
+        document.getElementById('budget-text').textContent = `${formatMonthLabel(budgetMonthKey)} သုံးပြီး: ${Transaction.formatMMK(expense)} / Limit: ${Transaction.formatMMK(safeLimit)}`;
         document.getElementById('budget-percent').textContent = `${rawPct}%`;
 
         bar.style.width = `${pct}%`;
@@ -890,9 +955,9 @@
           bar.classList.add('bg-rose-500');
           remainingEl.classList.add('text-rose-500');
           remainingEl.textContent = `Budget Limit ထက် ${Transaction.formatMMK(overAmt)} ကျော်လွန်နေပါသည်။`;
-          bannerTextEl.textContent = `သတိပေးချက် — သတ်မှတ်ထားသော Budget Limit (${Transaction.formatMMK(safeLimit)}) ထက် ${Transaction.formatMMK(overAmt)} ကျော်သွားပါပြီ။`;
+          bannerTextEl.textContent = `သတိပေးချက် — Budget Limit (${Transaction.formatMMK(safeLimit)}) ထက် ${Transaction.formatMMK(overAmt)} ကျော်သွားပါပြီ။`;
           bannerEl.classList.add('show');
-          const warnKey = `${activeMonthKey}:${expense}:${safeLimit}`;
+          const warnKey = `${budgetMonthKey}:${expense}:${safeLimit}`;
           if (this._lastOverWarnKey !== warnKey) {
             this._lastOverWarnKey = warnKey;
             UIFeedback.showToast(`Budget Limit ထက် ${Transaction.formatMMK(overAmt)} ကျော်နေပါပြီ!`);
@@ -901,13 +966,8 @@
           this._lastOverWarnKey = null;
           bannerEl.classList.remove('show');
           const left = safeLimit - expense;
-          if (rawPct >= 75) {
-            bar.classList.add('bg-amber-400');
-            remainingEl.classList.add('text-amber-500');
-          } else {
-            bar.classList.add('bg-indigo-500');
-            remainingEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
-          }
+          if (rawPct >= 75) { bar.classList.add('bg-amber-400'); remainingEl.classList.add('text-amber-500'); }
+          else { bar.classList.add('bg-indigo-500'); remainingEl.classList.add('text-emerald-600', 'dark:text-emerald-400'); }
           remainingEl.textContent = `သုံးနိုင်သေးသည်: ${Transaction.formatMMK(left)}`;
         }
       }
@@ -919,23 +979,35 @@
 
         document.getElementById('hero-scope-badge').textContent =
           this.currentMonth === 'all' ? 'စုစုပေါင်း (All Time)' : formatMonthLabel(this.currentMonth);
-        document.getElementById('balance-display').textContent = Transaction.formatMMK(Math.max(0, balance));
+        const balEl = document.getElementById('balance-display');
+        const badgeEl = document.getElementById('balance-status-badge');
+        if (balance < 0) {
+          balEl.textContent = '-' + Transaction.formatMMK(balance);
+          badgeEl?.classList.remove('hidden');
+        } else {
+          balEl.textContent = Transaction.formatMMK(balance);
+          badgeEl?.classList.add('hidden');
+        }
         document.getElementById('income-display').textContent = '+' + Transaction.formatMMK(income);
         document.getElementById('expense-display').textContent = '-' + Transaction.formatMMK(expense);
         const countBadge = document.getElementById('records-count-badge');
         if (countBadge) countBadge.textContent = String(scopedList.length);
+
         this.renderMonthlyBreakdown(income, expense);
+        this.renderExpenseSummary(scopedList);
 
         const budgetMonthKey = this.currentMonth === 'all' ? new Date().toISOString().slice(0, 7) : this.currentMonth;
         const availableIncomeForBudget = this.getAvailableIncomeForBudget(budgetMonthKey);
         const effectiveCap = availableIncomeForBudget > 0 ? Math.min(this.budgetLimit, availableIncomeForBudget) : 0;
         const rawBudgetExpense = this.getBudgetExpenseForMonth(budgetMonthKey);
-        this.renderBudget(rawBudgetExpense, effectiveCap || this.budgetLimit);
+        this.renderBudget(rawBudgetExpense, effectiveCap || this.budgetLimit, budgetMonthKey);
 
         const listEl = document.getElementById('tx-list');
         const filtered = scopedList.filter(t => {
           const matchType = this.currentFilter === 'all' || t.getType() === this.currentFilter;
-          const matchQuery = !this.searchQuery || t.title.toLowerCase().includes(this.searchQuery) || t.date.toLowerCase().includes(this.searchQuery);
+          const matchQuery = !this.searchQuery
+            || t.title.toLowerCase().includes(this.searchQuery)
+            || t.date.toLowerCase().includes(this.searchQuery);
           return matchType && matchQuery;
         });
 
@@ -945,13 +1017,20 @@
               <div class="mb-2">မှတ်တမ်းမရှိသေးပါ။</div>
               <button type="button" id="empty-focus-btn" class="rounded-xl bg-indigo-600/15 px-3 py-1.5 font-semibold text-indigo-600 hover:bg-indigo-600/25 dark:text-indigo-400">+ စာရင်းအသစ်ထည့်ရန်</button>
             </div>`;
-          document.getElementById('empty-focus-btn')?.addEventListener('click', () => document.getElementById('tx-title')?.focus());
+          document.getElementById('empty-focus-btn')?.addEventListener('click', () => {
+            switchTab('add');
+            document.getElementById('tx-title')?.focus();
+          });
           return;
         }
 
         listEl.innerHTML = '';
         filtered.forEach(t => {
           const isInc = t instanceof Income;
+          const spreadM = !isInc && t.spreadPlan ? normalizeSpreadMonths(t.spreadPlan.months) : 1;
+          const perMonthNote = spreadM > 1
+            ? `<span class="ml-1.5 inline-block rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">${spreadM} လစာ (~${Math.round(t.amount / spreadM).toLocaleString('en-US')}/လ)</span>`
+            : '';
           const li = document.createElement('li');
           li.className = 'flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3 shadow-sm transition hover:-translate-y-0.5 dark:border-slate-800 dark:bg-slate-900';
           li.innerHTML = `
@@ -959,13 +1038,13 @@
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isInc ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">${isInc ? `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>` : `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`}</div>
               <div class="min-w-0">
                 <div class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">${escapeHTML(t.title)}</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">${isInc ? 'ဝင်ငွေ' : 'ထွက်ငွေ'} • ${escapeHTML(t.date)}${t.spreadPlan && normalizeSpreadMonths(t.spreadPlan.months) > 1 ? `<span class="ml-1.5 inline-block rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">${normalizeSpreadMonths(t.spreadPlan.months)} လစာ</span>` : ''}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${isInc ? 'ဝင်ငွေ' : 'ထွက်ငွေ'} • ${escapeHTML(t.date)}${perMonthNote}</div>
               </div>
             </div>
             <div class="flex shrink-0 items-center gap-1">
               <div class="mr-1 whitespace-nowrap text-xs font-bold sm:text-sm ${isInc ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isInc ? '+' : '-'}${Transaction.formatMMK(t.amount)}</div>
-              <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400" title="ပြင်ဆင်ရန်" onclick="openEditModal(${t.id})"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-              <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-500" title="ဖျက်ရန်" onclick="walletApp.remove(${t.id})"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              <button type="button" aria-label="မှတ်တမ်း ပြင်ဆင်ရန်" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400" onclick="openEditModal(${t.id})"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+              <button type="button" aria-label="မှတ်တမ်း ဖျက်ရန်" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-500" onclick="walletApp.remove(${t.id})"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           `;
           listEl.appendChild(li);
@@ -976,7 +1055,10 @@
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('theme-icon').innerHTML = isDark ? `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>` : `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`; document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+      document.getElementById('theme-icon').innerHTML = isDark
+        ? `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+        : `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
       localStorage.setItem('student_wallet_theme_v1', isDark ? 'dark' : 'light');
     }
     applyTheme(localStorage.getItem('student_wallet_theme_v1') !== 'light');
@@ -988,7 +1070,9 @@
     document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', {
       weekday: 'short', day: '2-digit', month: 'short'
     });
-    document.querySelectorAll('#copyright-year, .copyright-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+    document.querySelectorAll('.copyright-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+    // Budget editor
     const budgetEditor = document.getElementById('budget-editor');
     const budgetInput = document.getElementById('budget-input');
     const allowanceMonthsInput = document.getElementById('allowance-months-input');
@@ -1003,7 +1087,6 @@
         ? `ဝင်ငွေ ${Transaction.formatMMK(incomePool)} ÷ ${months} လ = Limit: ${Transaction.formatMMK(Math.floor(incomePool / months))}`
         : 'ဝင်ငွေ မရှိသေးပါ။ ဝင်ငွေအရင်ထည့်ပါ။';
     }
-
     function setBudgetMode(mode) {
       budgetMode = mode;
       document.querySelectorAll('.budget-mode-btn').forEach(btn => {
@@ -1016,7 +1099,6 @@
       document.getElementById('budget-panel-split').classList.toggle('active', mode === 'split');
       updateSplitPreview();
     }
-
     function saveBudgetFromEditor() {
       const targetMK = walletApp.currentMonth === 'all' ? new Date().toISOString().slice(0, 7) : walletApp.currentMonth;
       if (budgetMode === 'split') {
@@ -1028,7 +1110,6 @@
         budgetEditor.classList.remove('active');
       }
     }
-
     allowanceMonthsInput.addEventListener('input', updateSplitPreview);
     document.querySelectorAll('.budget-mode-btn').forEach(btn => btn.addEventListener('click', () => setBudgetMode(btn.dataset.budgetMode)));
     document.getElementById('set-budget-btn').addEventListener('click', () => {
@@ -1039,31 +1120,25 @@
         setBudgetMode(walletApp.budgetMeta?.mode === 'split' ? 'split' : 'direct');
         if (walletApp.budgetMeta?.months) allowanceMonthsInput.value = walletApp.budgetMeta.months;
         updateSplitPreview();
-        setTimeout(() => {
-          if (budgetMode === 'split') { allowanceMonthsInput.focus(); allowanceMonthsInput.select(); }
-          else { budgetInput.focus(); budgetInput.select(); }
-        }, 40);
       }
     });
     document.getElementById('budget-cancel-btn').addEventListener('click', () => budgetEditor.classList.remove('active'));
     document.getElementById('budget-save-btn').addEventListener('click', saveBudgetFromEditor);
-    budgetEditor.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); saveBudgetFromEditor(); }
-      if (e.key === 'Escape') { budgetEditor.classList.remove('active'); }
-    });
+
+    // Modals + focus trap
     const backupModal = document.getElementById('backup-modal');
+    const importModeModal = document.getElementById('import-mode-modal');
     const confirmModal = document.getElementById('confirm-modal');
     const whatsNewModal = document.getElementById('whats-new-modal');
     const editModal = document.getElementById('edit-modal');
     const onboardingModal = document.getElementById('onboarding-modal');
-    const allModals = [backupModal, confirmModal, whatsNewModal, editModal, onboardingModal];
+    const allModals = [backupModal, importModeModal, confirmModal, whatsNewModal, editModal, onboardingModal];
     let lastFocusedBeforeModal = null;
 
     function getFocusable(container) {
       return Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
         .filter(el => !el.disabled && el.offsetParent !== null);
     }
-
     function toggleModal(el, open) {
       if (open) lastFocusedBeforeModal = document.activeElement;
       el.classList.toggle('open', open);
@@ -1076,22 +1151,34 @@
         lastFocusedBeforeModal = null;
       }
     }
-
     allModals.forEach(modal => {
       modal.addEventListener('keydown', e => {
         if (!modal.classList.contains('open') || e.key !== 'Tab') return;
         const focusables = getFocusable(modal);
         if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
+        const first = focusables[0], last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
     });
+
+    // Onboarding with SVG logos restored
     const ONBOARDING_STEPS = [
-      { icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, title: 'My Wallet မှ ကြိုဆိုပါတယ်', desc: 'ဝင်ငွေ/ထွက်ငွေ မှတ်တမ်းတင်ပြီး လစဉ် Budget Limit ကို လွယ်ကူစွာ စီမံခန့်ခွဲနိုင်ပါသည်။' },
-      { icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`, title: 'လခွဲ Budget & ကြိုဝယ်စနစ်', desc: 'ကြိုဝယ်ထားသော အသုံးစရိတ်များကို ၂ လမှ ၂၄ လအထိ လအလိုက် ခွဲနှုတ်တွက်ချက်နိုင်ပါသည်။' },
-      { icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`, title: 'JSON Backup & Offline PWA', desc: 'မှတ်တမ်းများကို JSON ဖိုင်အဖြစ် သိမ်းဆည်းနိုင်ပြီး ဗားရှင်းအသစ်များကိုလည်း အလွယ်တကူ Update လုပ်နိုင်ပါသည်။' }
+      {
+        icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+        title: 'My Wallet မှ ကြိုဆိုပါတယ်',
+        desc: 'ဝင်ငွေ/ထွက်ငွေ မှတ်တမ်းတင်ပြီး လစဉ် Budget Limit ကို လွယ်ကူစွာ စီမံခန့်ခွဲနိုင်ပါသည်။'
+      },
+      {
+        icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+        title: 'လခွဲ Budget & ကြိုဝယ်စနစ်',
+        desc: 'ကြိုဝယ်ထားသော အသုံးစရိတ်များကို ၂ လမှ ၂၄ လအထိ လအလိုက် ခွဲနှုတ်တွက်ချက်နိုင်ပါသည်။'
+      },
+      {
+        icon: `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
+        title: 'Merge Backup & Undo Delete',
+        desc: 'Backup ကို Merge/Replace ရွေးနိုင်ပြီး မှတ်တမ်းဖျက်မိပါက Undo ပြန်လုပ်နိုင်ပါသည်။'
+      }
     ];
     let onboardingStep = 0;
     function renderOnboardingStep() {
@@ -1099,50 +1186,35 @@
       document.getElementById('onboarding-icon').innerHTML = st.icon;
       document.getElementById('onboarding-title').textContent = st.title;
       document.getElementById('onboarding-desc').textContent = st.desc;
-      const dots = document.querySelectorAll('#onboarding-dots span');
-      dots.forEach((dot, idx) => {
-        const active = idx === onboardingStep;
-        dot.className = active
+      document.querySelectorAll('#onboarding-dots span').forEach((dot, idx) => {
+        dot.className = idx === onboardingStep
           ? 'h-2 w-5 rounded-full bg-indigo-600 transition-all'
           : 'h-2 w-2 rounded-full bg-slate-300 transition-all dark:bg-slate-700';
       });
       document.getElementById('onboarding-next-btn').textContent = onboardingStep === ONBOARDING_STEPS.length - 1 ? 'စတင်မည်' : 'ရှေ့သို့';
     }
-    function openOnboarding(startAt = 0) {
-      onboardingStep = startAt;
-      renderOnboardingStep();
-      toggleModal(onboardingModal, true);
-    }
-    function closeOnboarding() {
-      localStorage.setItem('student_wallet_onboarding_done_v1', '1');
-      toggleModal(onboardingModal, false);
-    }
+    function openOnboarding(startAt = 0) { onboardingStep = startAt; renderOnboardingStep(); toggleModal(onboardingModal, true); }
+    function closeOnboarding() { localStorage.setItem('student_wallet_onboarding_done_v1', '1'); toggleModal(onboardingModal, false); }
     document.getElementById('open-guide-btn').addEventListener('click', () => openOnboarding(0));
     document.getElementById('onboarding-skip-btn').addEventListener('click', closeOnboarding);
     document.getElementById('onboarding-next-btn').addEventListener('click', () => {
-      if (onboardingStep < ONBOARDING_STEPS.length - 1) {
-        onboardingStep += 1;
-        renderOnboardingStep();
-      } else {
-        closeOnboarding();
-      }
+      if (onboardingStep < ONBOARDING_STEPS.length - 1) { onboardingStep += 1; renderOnboardingStep(); }
+      else closeOnboarding();
     });
-    let touchStartX = 0;
-    onboardingModal.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    onboardingModal.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        if (diff < 0 && onboardingStep < ONBOARDING_STEPS.length - 1) { onboardingStep += 1; renderOnboardingStep(); }
-        else if (diff > 0 && onboardingStep > 0) { onboardingStep -= 1; renderOnboardingStep(); }
-      }
-    }, { passive: true });
     onboardingModal.addEventListener('click', e => { if (e.target === onboardingModal) closeOnboarding(); });
 
+    // Backup & Import mode
     document.getElementById('export-btn').addEventListener('click', () => toggleModal(backupModal, true));
     document.getElementById('backup-cancel-btn').addEventListener('click', () => toggleModal(backupModal, false));
     document.getElementById('backup-confirm-btn').addEventListener('click', () => { walletApp.exportJSON(); toggleModal(backupModal, false); });
     backupModal.addEventListener('click', e => { if (e.target === backupModal) toggleModal(backupModal, false); });
 
+    document.getElementById('import-merge-btn').addEventListener('click', () => { walletApp.applyImport('merge'); toggleModal(importModeModal, false); });
+    document.getElementById('import-replace-btn').addEventListener('click', () => { walletApp.applyImport('replace'); toggleModal(importModeModal, false); });
+    document.getElementById('import-cancel-btn').addEventListener('click', () => { walletApp.pendingImportData = null; toggleModal(importModeModal, false); });
+    importModeModal.addEventListener('click', e => { if (e.target === importModeModal) { walletApp.pendingImportData = null; toggleModal(importModeModal, false); } });
+
+    // Clear all
     document.getElementById('clear-all-btn').addEventListener('click', () => {
       if (!walletApp.transactions.length) return UIFeedback.showToast('ဖျက်ရန် မှတ်တမ်းမရှိသေးပါ။');
       toggleModal(confirmModal, true);
@@ -1151,6 +1223,7 @@
     document.getElementById('modal-confirm-btn').addEventListener('click', () => { walletApp.executeClearAll(); toggleModal(confirmModal, false); });
     confirmModal.addEventListener('click', e => { if (e.target === confirmModal) toggleModal(confirmModal, false); });
 
+    // What's new
     function openWhatsNewModal(version = APP_VERSION) {
       const notes = RELEASE_NOTES[version] || RELEASE_NOTES[APP_VERSION] || [];
       document.getElementById('whats-new-title').textContent = `✅ ${version} သို့ Update လုပ်ပြီးပါပြီ!`;
@@ -1160,6 +1233,7 @@
     document.getElementById('whats-new-close-btn').addEventListener('click', () => toggleModal(whatsNewModal, false));
     whatsNewModal.addEventListener('click', e => { if (e.target === whatsNewModal) toggleModal(whatsNewModal, false); });
 
+    // Edit modal
     let editingTxId = null, editingTxType = 'expense', editingStartMonthKey = null;
     const editSpreadWrap = document.getElementById('edit-spread-wrap');
     const editSpreadToggle = document.getElementById('edit-tx-spread-toggle');
@@ -1185,6 +1259,7 @@
       syncEditSpreadUI();
     }
     document.querySelectorAll('.edit-type-btn').forEach(btn => btn.addEventListener('click', () => setEditType(btn.dataset.editType)));
+
     window.openEditModal = (id) => {
       const tx = walletApp.transactions.find(t => t.id === id);
       if (!tx) return;
@@ -1224,6 +1299,8 @@
         monthCustomTrigger.setAttribute('aria-expanded', 'false');
       }
     });
+
+    // Type toggle & spread
     const spreadControlGroup = document.getElementById('spread-control-group');
     const spreadToggle = document.getElementById('tx-spread-toggle');
     const spreadBox = document.getElementById('spread-box');
@@ -1263,6 +1340,7 @@
     spreadMonthsInput.addEventListener('input', refreshSpreadPreview);
     document.getElementById('tx-amount').addEventListener('input', refreshSpreadPreview);
 
+    // Filter & month dropdown
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1291,17 +1369,7 @@
         if (selected) setTimeout(() => selected.focus(), 20);
       }
     }
-
-    monthCustomTrigger.addEventListener('click', e => {
-      e.stopPropagation();
-      setMonthMenuOpen(!monthSelectWrap.classList.contains('open'));
-    });
-    monthCustomTrigger.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        setMonthMenuOpen(true);
-      }
-    });
+    monthCustomTrigger.addEventListener('click', e => { e.stopPropagation(); setMonthMenuOpen(!monthSelectWrap.classList.contains('open')); });
     monthCustomMenu.addEventListener('click', e => {
       const opt = e.target.closest('[data-value]');
       if (!opt) return;
@@ -1309,28 +1377,10 @@
       setMonthMenuOpen(false);
       monthCustomTrigger.focus();
     });
-    monthCustomMenu.addEventListener('keydown', e => {
-      const opts = Array.from(monthCustomMenu.querySelectorAll('.month-option-btn'));
-      if (!opts.length) return;
-      const idx = opts.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        opts[(idx + 1) % opts.length].focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        opts[(idx - 1 + opts.length) % opts.length].focus();
-      } else if (e.key === 'Enter' && idx >= 0) {
-        e.preventDefault();
-        walletApp.setMonth(opts[idx].dataset.value);
-        setMonthMenuOpen(false);
-        monthCustomTrigger.focus();
-      }
-    });
-    document.addEventListener('click', e => {
-      if (!monthSelectWrap.contains(e.target)) setMonthMenuOpen(false);
-    });
+    document.addEventListener('click', e => { if (!monthSelectWrap.contains(e.target)) setMonthMenuOpen(false); });
     document.getElementById('search-input').addEventListener('input', e => walletApp.setSearch(e.target.value));
 
+    // Form submit
     document.getElementById('tx-form').addEventListener('submit', e => {
       e.preventDefault();
       const titleInput = document.getElementById('tx-title');
@@ -1340,14 +1390,15 @@
       if (!title || !isPositiveFiniteAmount(amount)) return;
       if (selectedType === 'expense') {
         const curMonthKey = new Date().toISOString().slice(0, 7);
-        const cashPool = walletApp.getAvailableCashForMonth(curMonthKey);
-        if (cashPool <= 0) {
-          UIFeedback.showToast('ဝင်ငွေ မရှိသေးသဖြင့် ထွက်ငွေ မှတ်တမ်းတင်၍ မရပါ။');
-          return;
+        if (walletApp.getAvailableCashForMonth(curMonthKey) <= 0) {
+          return UIFeedback.showToast('ဝင်ငွေ မရှိသေးသဖြင့် ထွက်ငွေ မှတ်တမ်းတင်၍ မရပါ။');
         }
       }
       const spreadMonths = selectedType === 'expense' && spreadToggle.checked ? normalizeSpreadMonths(spreadMonthsInput.value) : 1;
-      walletApp.add(title, amount, selectedType, { spreadMonths, startMonthKey: new Date().toISOString().slice(0, 7) });
+      walletApp.add(title, amount, selectedType, {
+        spreadMonths,
+        startMonthKey: new Date().toISOString().slice(0, 7)
+      });
       titleInput.value = '';
       amountInput.value = '';
       spreadToggle.checked = false;
@@ -1357,9 +1408,11 @@
 
     document.getElementById('import-trigger').addEventListener('click', () => document.getElementById('import-file').click());
     document.getElementById('import-file').addEventListener('change', e => {
-      if (e.target.files[0]) walletApp.importJSON(e.target.files[0]);
+      if (e.target.files[0]) walletApp.prepareImportJSON(e.target.files[0]);
       e.target.value = '';
     });
+
+    // PWA & SW
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById('installBtn');
     window.addEventListener('beforeinstallprompt', e => {
@@ -1374,37 +1427,30 @@
       await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       installBtn.classList.add('hidden');
-      installBtn.classList.remove('inline-flex');
     });
-    window.addEventListener('appinstalled', () => {
-      installBtn.classList.add('hidden');
-      UIFeedback.showToast('My Wallet ကို Install လုပ်ပြီးပါပြီ။');
-    });
-    window.addEventListener('offline', () => UIFeedback.showToast('Internet အဆက်အသွယ် ပြတ်တောက်နေပါသည်။ (Offline Mode)'));
+    window.addEventListener('appinstalled', () => { installBtn.classList.add('hidden'); UIFeedback.showToast('My Wallet ကို Install လုပ်ပြီးပါပြီ။'); });
+    window.addEventListener('offline', () => UIFeedback.showToast('Offline Mode ဖြစ်နေပါသည်။'));
     window.addEventListener('online', () => UIFeedback.showToast('Internet ပြန်လည်ချိတ်ဆက်ပြီးပါပြီ။'));
+
     const updateBanner = document.getElementById('update-banner');
     let waitingWorker = null;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
           reg.update().catch(() => {});
-          if (reg.waiting) {
-            waitingWorker = reg.waiting;
-            updateBanner.classList.add('show');
-          }
+          if (reg.waiting) { waitingWorker = reg.waiting; updateBanner.classList.add('show'); }
           reg.addEventListener('updatefound', () => {
-            const newWorker = reg.installing;
-            if (!newWorker) return;
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                waitingWorker = newWorker;
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                waitingWorker = nw;
                 updateBanner.classList.add('show');
               }
             });
           });
         }).catch(() => {});
       });
-
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (refreshing) return;
@@ -1413,13 +1459,9 @@
         window.location.reload();
       });
     }
-
     document.getElementById('update-now-btn').addEventListener('click', async () => {
       localStorage.setItem('sw_updated_flag', APP_VERSION);
-      if (waitingWorker) {
-        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-        return;
-      }
+      if (waitingWorker) { waitingWorker.postMessage({ type: 'SKIP_WAITING' }); return; }
       if ('caches' in window) {
         const keys = await caches.keys();
         await Promise.all(keys.map(k => caches.delete(k)));
@@ -1428,14 +1470,12 @@
     });
     document.getElementById('update-dismiss-btn').addEventListener('click', () => updateBanner.classList.remove('show'));
 
-
+    // Bottom navigation
     let activeTab = localStorage.getItem('student_wallet_tab_v1') || 'overview';
     function switchTab(tabName) {
       activeTab = ['overview', 'add', 'records'].includes(tabName) ? tabName : 'overview';
       localStorage.setItem('student_wallet_tab_v1', activeTab);
-      document.querySelectorAll('.tab-panel').forEach(p => {
-        p.classList.toggle('active', p.id === `tab-${activeTab}`);
-      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${activeTab}`));
       document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
         const isAct = btn.dataset.tab === activeTab;
         btn.setAttribute('aria-current', isAct ? 'page' : 'false');
@@ -1447,12 +1487,10 @@
         btn.classList.toggle('dark:text-slate-400', !isAct);
       });
     }
-    document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     switchTab(activeTab);
 
-        walletApp.render();
+    walletApp.render();
 
     const updatedFlag = localStorage.getItem('sw_updated_flag');
     if (updatedFlag) {
