@@ -167,19 +167,6 @@
       </div>
     </section>
 
-    <div class="mb-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-900" role="tablist" aria-label="Sections">
-      <button type="button" data-tab="overview" role="tab" aria-selected="true" class="tab-btn active flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-2 text-xs font-semibold text-white shadow-sm transition">
-        <span>Overview</span>
-      </button>
-      <button type="button" data-tab="add" role="tab" aria-selected="false" class="tab-btn flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
-        <span>Add</span>
-      </button>
-      <button type="button" data-tab="records" role="tab" aria-selected="false" class="tab-btn flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
-        <span>Records</span>
-        <span id="records-count-badge" class="rounded-full bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">0</span>
-      </button>
-    </div>
-
     <div id="tab-overview" class="tab-panel active space-y-4">
       <section class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-5">
       <div class="mb-2.5 flex items-center justify-between gap-2">
@@ -327,7 +314,7 @@
     </div>
   </div>
 
-  <nav aria-label="Bottom Navigation" class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95 sm:hidden">
+  <nav aria-label="Bottom Navigation" class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
     <div class="mx-auto grid max-w-md grid-cols-3 gap-1">
       <button type="button" data-tab="overview" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
@@ -337,9 +324,9 @@
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
         <span>Add</span>
       </button>
-      <button type="button" data-tab="records" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <button type="button" data-tab="records" class="bottom-tab-btn relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-        <span>Records</span>
+        <span class="inline-flex items-center gap-1">Records <span id="records-count-badge" class="rounded-full bg-slate-200 px-1.5 py-0.2 text-[9px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">0</span></span>
       </button>
     </div>
   </nav>
@@ -447,10 +434,24 @@
 
   <script>
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const APP_VERSION = 'v5';
+    const APP_VERSION = 'v4.2';
     const RELEASE_NOTES = {
-      'v5': [
-        'ပိုမိုကောင်းမွန်တဲ့ Ui များနှင့် Features အသစ်များ ထက်မံထည့်သွင်းပေးထားပါသည်။'
+      'v3.5': [
+        'လအလိုက် စစ်ထုတ်ခြင်းနှင့် ရှာဖွေမှုစနစ်ကို ပိုမိုမြန်ဆန်အောင် ပြင်ဆင်ထားပါသည်။',
+        'Backup JSON ဖိုင် သိမ်းဆည်းခြင်းနှင့် ပြန်သွင်းခြင်းကို ထည့်သွင်းထားပါသည်။'
+      ],
+      'v3.6': [
+        'ကြိုဝယ်ယူမှု (Spread Plan) ဖြင့် လအလိုက် Budget Limit ထဲမှ ခွဲနှုတ်တွက်ချက်နိုင်ပါသည်။',
+        'မှတ်တမ်း ပြင်ဆင်ရန် Modal နှင့် Theme ပြောင်းစနစ်ကို တိုးတက်ကောင်းမွန်စေထားပါသည်။'
+      ],
+      'v4.1': [
+        'Tailwind CSS ဖြင့် UI ကို အသစ်ပြန်လည်တည်ဆောက်ထားပါသည်။',
+        'စုငွေ (Reserve) စနစ်ကို ဖယ်ရှားပြီး Budget Limit တစ်ခုတည်းဖြင့် တွက်ချက်ပါသည်။'
+      ],
+      'v4.2': [
+        'JSON load/import အတွက် safe parse guard နှင့် version check ထည့်သွင်းထားပါသည်။',
+        'Dropdown keyboard navigation (ArrowUp/ArrowDown/Enter/Escape) နှင့် Modal focus trap ထည့်ထားပါသည်။',
+        'Edit Modal ထဲတွင် Spread Plan ပြင်နိုင်ခြင်းနှင့် လအလိုက် နှိုင်းယှဉ်ချက် Breakdown ထည့်ထားပါသည်။'
       ]
     };
 
@@ -1449,17 +1450,11 @@
       document.querySelectorAll('.tab-panel').forEach(p => {
         p.classList.toggle('active', p.id === `tab-${activeTab}`);
       });
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const isAct = btn.dataset.tab === activeTab;
-        btn.setAttribute('aria-selected', String(isAct));
-        btn.classList.toggle('bg-indigo-600', isAct);
-        btn.classList.toggle('text-white', isAct);
-        btn.classList.toggle('shadow-sm', isAct);
-        btn.classList.toggle('text-slate-600', !isAct);
-        btn.classList.toggle('dark:text-slate-300', !isAct);
-      });
       document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
         const isAct = btn.dataset.tab === activeTab;
+        btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+        btn.classList.toggle('bg-indigo-600/12', isAct);
+        btn.classList.toggle('dark:bg-indigo-500/20', isAct);
         btn.classList.toggle('text-indigo-600', isAct);
         btn.classList.toggle('dark:text-indigo-400', isAct);
         btn.classList.toggle('text-slate-500', !isAct);
