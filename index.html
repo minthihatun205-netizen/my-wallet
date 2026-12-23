@@ -2,7 +2,7 @@
 <html lang="my" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
   <title>My Wallet</title>
   <link rel="manifest" href="./manifest.json" />
@@ -108,6 +108,44 @@
       display: block;
       animation: fadeSlide 0.2s ease-out;
     }
+
+    :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    body.modal-open { overflow: hidden; touch-action: none; }
+    .update-toast-v56 {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(74px + var(--safe-bottom));
+      max-width: 440px;
+      margin: 0 auto;
+      background: rgba(18, 18, 22, 0.97);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1050;
+    }
+    @media (min-width: 640px) {
+      .update-toast-v56 { bottom: calc(20px + var(--safe-bottom)); }
+    }
+    .update-toast-v56.show { display: flex; animation: fadeSlide 0.2s ease-out; }
+    .update-toast-v56 .btn-update.is-loading { opacity: 0.9; pointer-events: none; }
+    .update-toast-v56 .btn-update.is-done { background: #22c55e; color: #052e16; }
+    .update-toast-v56 .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .update-toast-v56 .btn-update.is-loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
@@ -341,13 +379,22 @@
     </div>
   </nav>
 
-  <div id="update-banner" class="update-banner fixed bottom-20 sm:bottom-6 left-1/2 z-[1050] w-[calc(100vw-24px)] max-w-md -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-indigo-500/40 bg-slate-900 px-4 py-3 text-xs text-white shadow-2xl">
-    <span class="font-medium">ဗားရှင်းအသစ် ရရှိပါပြီ။ Update လုပ်မလား?</span>
-    <div class="flex shrink-0 items-center gap-2">
-      <button type="button" id="update-now-btn" class="rounded-lg bg-indigo-600 px-3 py-1.5 font-semibold text-white hover:bg-indigo-500">Update</button>
-      <button type="button" id="update-dismiss-btn" class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-slate-300 hover:bg-slate-700">✕</button>
+  <aside id="update-toast" class="update-toast-v56" role="status" aria-live="polite">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold text-white">v5.6 Update</div>
+        <div class="mt-1 text-xs leading-relaxed text-slate-300">ဗားရှင်းအသစ် ရရှိပါပြီ။ Update လုပ်မလား?</div>
+      </div>
+      <button type="button" id="update-dismiss-btn" aria-label="Close" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-base text-slate-300 hover:text-white">×</button>
     </div>
-  </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" id="update-later-btn" class="min-h-[42px] rounded-xl border border-slate-700 bg-slate-800/90 text-xs font-semibold text-slate-200 hover:bg-slate-700">နောက်မှ</button>
+      <button type="button" id="update-now-btn" class="btn-update inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-500">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-label">Update လုပ်မည်</span>
+      </button>
+    </div>
+  </aside>
 
   <!-- Modals -->
   <div id="onboarding-modal" aria-hidden="true" aria-labelledby="onboarding-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
@@ -404,11 +451,11 @@
     </div>
   </div>
 
-  <div id="whats-new-modal" aria-hidden="true" aria-labelledby="whats-new-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+  <div id="whats-new-modal" aria-hidden="true" aria-labelledby="whats-new-title" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 p-3.5 sm:p-4 pb-[calc(14px+var(--safe-bottom))] backdrop-blur-sm">
     <div role="dialog" aria-modal="true" class="modal-box w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
-      <div id="whats-new-title" class="text-base font-bold">✅ v5.5 သို့ Update လုပ်ပြီးပါပြီ!</div>
-      <ul id="whats-new-list" class="my-4 list-disc space-y-1.5 pl-5 text-left text-xs leading-relaxed text-slate-700 dark:text-slate-300"></ul>
+      <div id="whats-new-title" class="text-base font-bold">What's New — v5.6</div>
+      <p id="whats-new-body" class="my-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">ပိုမိုကောင်းမွန်သည့် Ui နှင့် Features အသစ်များကို အသုံးပြုရလွယ်ကူစေရန်ထည့်သွင်းပေးထားပါသည်။</p>
       <button type="button" id="whats-new-close-btn" class="min-h-[42px] w-full rounded-xl bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-500">သိပါပြီ</button>
     </div>
   </div>
@@ -461,9 +508,9 @@
 
   <script>
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const APP_VERSION = 'v5.5';
+    const APP_VERSION = 'v5.6';
     const RELEASE_NOTES = {
-      'v5.5': [
+      'v5.6': [
         'ပိုမိုကောင်းမွန်သည့် Ui နှင့် Features အသစ်များကို အသုံးပြုရလွယ်ကူစေရန်ထည့်သွင်းပေးထားပါသည်။'
       ]
     };
@@ -1143,6 +1190,8 @@
       if (open) lastFocusedBeforeModal = document.activeElement;
       el.classList.toggle('open', open);
       el.setAttribute('aria-hidden', String(!open));
+      const anyOpen = allModals.some(m => m.classList.contains('open'));
+      document.body.classList.toggle('modal-open', anyOpen);
       if (open) {
         const focusables = getFocusable(el);
         if (focusables[0]) setTimeout(() => focusables[0].focus(), 30);
@@ -1224,10 +1273,10 @@
     confirmModal.addEventListener('click', e => { if (e.target === confirmModal) toggleModal(confirmModal, false); });
 
     // What's new
+    const WHATS_NEW_TEXT = 'ပိုမိုကောင်းမွန်သည့် Ui နှင့် Features အသစ်များကို အသုံးပြုရလွယ်ကူစေရန်ထည့်သွင်းပေးထားပါသည်။';
     function openWhatsNewModal(version = APP_VERSION) {
-      const notes = RELEASE_NOTES[version] || RELEASE_NOTES[APP_VERSION] || [];
-      document.getElementById('whats-new-title').textContent = `✅ ${version} သို့ Update လုပ်ပြီးပါပြီ!`;
-      document.getElementById('whats-new-list').innerHTML = notes.map(n => `<li>${escapeHTML(n)}</li>`).join('');
+      document.getElementById('whats-new-title').textContent = `What's New — ${version}`;
+      document.getElementById('whats-new-body').textContent = WHATS_NEW_TEXT;
       toggleModal(whatsNewModal, true);
     }
     document.getElementById('whats-new-close-btn').addEventListener('click', () => toggleModal(whatsNewModal, false));
@@ -1432,20 +1481,48 @@
     window.addEventListener('offline', () => UIFeedback.showToast('Offline Mode ဖြစ်နေပါသည်။'));
     window.addEventListener('online', () => UIFeedback.showToast('Internet ပြန်လည်ချိတ်ဆက်ပြီးပါပြီ။'));
 
-    const updateBanner = document.getElementById('update-banner');
+    const updateToast = document.getElementById('update-toast');
+    const updateNowBtn = document.getElementById('update-now-btn');
+    const updateNowLabel = updateNowBtn.querySelector('.btn-label');
+    const DISMISSED_UPDATE_KEY = `dismissed_update_${APP_VERSION}`;
     let waitingWorker = null;
+
+    function setUpdateBtnState(state) {
+      updateNowBtn.classList.remove('is-loading', 'is-done');
+      if (state === 'loading') {
+        updateNowBtn.classList.add('is-loading');
+        updateNowLabel.textContent = 'Updating...';
+      } else if (state === 'done') {
+        updateNowBtn.classList.add('is-done');
+        updateNowLabel.textContent = 'Updated ✓';
+      } else {
+        updateNowLabel.textContent = 'Update လုပ်မည်';
+      }
+    }
+
+    function showUpdateToast() {
+      if (localStorage.getItem(DISMISSED_UPDATE_KEY) === '1') return;
+      setUpdateBtnState('idle');
+      updateToast.classList.add('show');
+    }
+
+    function dismissUpdateToast() {
+      updateToast.classList.remove('show');
+      localStorage.setItem(DISMISSED_UPDATE_KEY, '1');
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
           reg.update().catch(() => {});
-          if (reg.waiting) { waitingWorker = reg.waiting; updateBanner.classList.add('show'); }
+          if (reg.waiting) { waitingWorker = reg.waiting; showUpdateToast(); }
           reg.addEventListener('updatefound', () => {
             const nw = reg.installing;
             if (!nw) return;
             nw.addEventListener('statechange', () => {
               if (nw.state === 'installed' && navigator.serviceWorker.controller) {
                 waitingWorker = nw;
-                updateBanner.classList.add('show');
+                showUpdateToast();
               }
             });
           });
@@ -1459,16 +1536,24 @@
         window.location.reload();
       });
     }
-    document.getElementById('update-now-btn').addEventListener('click', async () => {
+    updateNowBtn.addEventListener('click', async () => {
+      setUpdateBtnState('loading');
       localStorage.setItem('sw_updated_flag', APP_VERSION);
-      if (waitingWorker) { waitingWorker.postMessage({ type: 'SKIP_WAITING' }); return; }
+      localStorage.removeItem(DISMISSED_UPDATE_KEY);
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      }
       if ('caches' in window) {
         const keys = await caches.keys();
         await Promise.all(keys.map(k => caches.delete(k)));
       }
-      window.location.reload();
+      setTimeout(() => {
+        setUpdateBtnState('done');
+        setTimeout(() => window.location.reload(), 450);
+      }, 500);
     });
-    document.getElementById('update-dismiss-btn').addEventListener('click', () => updateBanner.classList.remove('show'));
+    document.getElementById('update-dismiss-btn').addEventListener('click', dismissUpdateToast);
+    document.getElementById('update-later-btn').addEventListener('click', dismissUpdateToast);
 
     // Bottom navigation
     let activeTab = localStorage.getItem('student_wallet_tab_v1') || 'overview';
